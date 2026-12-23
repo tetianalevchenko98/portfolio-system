@@ -79,7 +79,7 @@ export default function Home() {
             <Image
               src={heroPhoto}
               alt="Тетяна Левченко"
-              sizes="360px"
+              sizes="(min-width: 1024px) 343px, (min-width: 768px) 50vw, 100vw"
               preload
               className="aspect-portrait w-full md:w-1/2 lg:col-span-2 lg:w-full"
             />
