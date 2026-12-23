@@ -1,18 +1,23 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { StaticImageData } from 'next/image';
+import type { ComponentType } from 'react';
+import iconDownload from '../assets/icon-download.svg';
 import { Button } from './Button';
 
 const description = `
-Кнопка для дій: написати, надіслати форму, відкрити щось на тій самій сторінці.
+Кнопка дизайн-системи. Без \`href\` це кнопка для дій (надіслати форму, відкрити щось). З \`href\` це посилання \`<a>\` з тим самим виглядом.
 
 ### Параметри
 
 - \`children\`: текст кнопки, обовʼязковий за змістом.
 - \`variant\`: \`primary\` (за замовчуванням) або \`secondary\`.
 - \`size\`: \`md\` звичайний (за замовчуванням) або \`lg\` великий.
-- \`disabled\`: \`false\` за замовчуванням.
+- \`href\`: не заданий за замовчуванням. Якщо заданий, компонент рендериться як \`<a>\`; атрибути посилання (\`target\`, \`rel\`, \`download\`) передаються далі.
+- \`icon\`: не задана за замовчуванням. Одноколірний SVG з \`src/assets\`, стоїть після тексту й бере його колір.
+- \`disabled\`: \`false\` за замовчуванням. Лише для кнопки: разом з \`href\` не передається.
 - \`disabledHint\`: пояснення під вимкненою кнопкою. Передавай його щоразу, коли кнопка може бути вимкненою.
 - \`type\`: \`button\` за замовчуванням, для форми \`submit\`.
-- Решта атрибутів \`button\` (\`onClick\`, \`aria-label\` тощо) передаються далі. \`className\` і \`style\` не приймаються.
+- Решта атрибутів \`button\` або \`a\` (\`onClick\`, \`aria-label\` тощо) передаються далі. \`className\` і \`style\` не приймаються.
 
 ### Варіанти і стани
 
@@ -27,20 +32,26 @@ const description = `
 - Кольори: \`accent\`, \`surface\`, \`ink\`, \`ink-muted\`, \`line\`.
 - Текст: \`text-button\`, \`font-body\`; пояснення: \`text-body\`.
 - Радіус: \`rounded-control\`.
+- Іконка: \`size-4\`, відстань від тексту \`gap-2\`.
 - Відступи: кроки 2, 4, 6, 8.
 
 ### Коли використовувати
 
 - \`primary\`: одна головна дія в блоці.
 - \`secondary\`: дія поруч із головною або менш важлива.
-- Не використовуй для переходу на іншу сторінку: для цього є посилання.
+- З \`href\`: помітний заклик кудись перейти або завантажити файл.
+- Для посилання всередині тексту чи поруч із заголовком бери \`TextLink\`.
+- Посилання не вимикають: якщо перехід недоступний, не показуй його.
 
 ### Як брати в код
 
 \`\`\`tsx
 import { Button } from "@/components/Button";
+import iconDownload from "@/assets/icon-download.svg";
 
 <Button size="lg" onClick={openForm}>Написати мені</Button>
+
+<Button href="#contacts" variant="secondary" icon={iconDownload}>Завантажити CV</Button>
 
 <Button type="submit" disabled={!isReady} disabledHint="Заповніть усі поля, щоб надіслати.">
   Надіслати
@@ -48,16 +59,31 @@ import { Button } from "@/components/Button";
 \`\`\`
 `;
 
-const meta = {
+type StoryArgs = {
+  children: string;
+  variant: 'primary' | 'secondary';
+  size: 'md' | 'lg';
+  href: string;
+  icon?: StaticImageData;
+  disabled: boolean;
+  disabledHint: string;
+};
+
+const meta: Meta<StoryArgs> = {
   title: 'Components/Button',
-  component: Button,
+  component: Button as unknown as ComponentType<StoryArgs>,
   tags: ['autodocs'],
   parameters: {
     docs: { description: { component: description } },
   },
+  // Порожній href означає кнопку, заповнений: посилання (без disabled).
+  render: ({ href, disabled, disabledHint, ...args }) =>
+    href ? <Button {...args} href={href} /> : <Button {...args} disabled={disabled} disabledHint={disabledHint} />,
   argTypes: {
     variant: { control: 'select', options: ['primary', 'secondary'] },
     size: { control: 'select', options: ['md', 'lg'] },
+    href: { control: 'text' },
+    icon: { control: 'select', options: ['none', 'download'], mapping: { none: undefined, download: iconDownload } },
     disabled: { control: 'boolean' },
     disabledHint: { control: 'text' },
     children: { control: 'text' },
@@ -66,12 +92,13 @@ const meta = {
     children: 'Написати мені',
     variant: 'primary',
     size: 'md',
+    href: '',
     disabled: false,
     disabledHint: 'Форма тимчасово недоступна.',
   },
-} satisfies Meta<typeof Button>;
+};
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<StoryArgs>;
 
 export const Playground: Story = {};
