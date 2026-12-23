@@ -1,15 +1,14 @@
 "use client";
 
-import type { StaticImageData } from "next/image";
-import { useId, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type MouseEvent } from "react";
+import { useId, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from "react";
 
 type CommonProps = {
   /** Вигляд: `primary` для головної дії, `secondary` для другорядної. */
   variant?: "primary" | "secondary";
   /** Розмір: `md` звичайний, `lg` великий. */
   size?: "md" | "lg";
-  /** Іконка після тексту: одноколірний SVG з теки assets. Фарбується в колір тексту. */
-  icon?: StaticImageData;
+  /** Іконка після тексту: вбудований SVG з `./icons`. Бере колір тексту. */
+  icon?: ReactNode;
 };
 
 type ActionProps = CommonProps &
@@ -51,22 +50,6 @@ const variants = {
   },
 };
 
-function content(children: React.ReactNode, icon?: StaticImageData) {
-  return (
-    <>
-      {children}
-      {icon && (
-        // Маска, а не картинка: так іконка бере колір тексту в кожному стані.
-        <span
-          aria-hidden="true"
-          className="size-4 shrink-0 bg-current mask-contain mask-center mask-no-repeat"
-          style={{ maskImage: `url("${icon.src}")` }}
-        />
-      )}
-    </>
-  );
-}
-
 /** Кнопка дизайн-системи. З `href` рендериться як посилання з тим самим виглядом. */
 export function Button(props: ButtonProps) {
   const hintId = useId();
@@ -75,7 +58,8 @@ export function Button(props: ButtonProps) {
     const { variant = "primary", size = "md", icon, children, ...anchorProps } = props;
     return (
       <a {...anchorProps} className={`${base} ${sizes[size]} ${variants[variant].enabled}`}>
-        {content(children, icon)}
+        {children}
+        {icon}
       </a>
     );
   }
@@ -114,7 +98,8 @@ export function Button(props: ButtonProps) {
         aria-describedby={[describedBy, showHint && hintId].filter(Boolean).join(" ") || undefined}
         className={`${base} ${sizes[size]} ${variants[variant][disabled ? "disabled" : "enabled"]}`}
       >
-        {content(children, icon)}
+        {children}
+        {icon}
       </button>
       {showHint && (
         <p id={hintId} className="font-body text-body text-ink-muted">

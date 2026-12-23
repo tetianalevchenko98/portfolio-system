@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import type { StaticImageData } from 'next/image';
-import type { ComponentType } from 'react';
-import iconDownload from '../assets/icon-download.svg';
+import type { ComponentType, ReactNode } from 'react';
 import { Button } from './Button';
+import { IconDownload } from './icons';
 
 const description = `
 Кнопка дизайн-системи. Без \`href\` це кнопка для дій (надіслати форму, відкрити щось). З \`href\` це посилання \`<a>\` з тим самим виглядом.
@@ -13,7 +12,7 @@ const description = `
 - \`variant\`: \`primary\` (за замовчуванням) або \`secondary\`.
 - \`size\`: \`md\` звичайний (за замовчуванням) або \`lg\` великий.
 - \`href\`: не заданий за замовчуванням. Якщо заданий, компонент рендериться як \`<a>\`; атрибути посилання (\`target\`, \`rel\`, \`download\`) передаються далі.
-- \`icon\`: не задана за замовчуванням. Одноколірний SVG з \`src/assets\`, стоїть після тексту й бере його колір.
+- \`icon\`: не задана за замовчуванням. Вбудований SVG з \`@/components/icons\`, стоїть після тексту й бере його колір.
 - \`disabled\`: \`false\` за замовчуванням. Лише для кнопки: разом з \`href\` не передається.
 - \`disabledHint\`: пояснення під вимкненою кнопкою. Передавай його щоразу, коли кнопка може бути вимкненою.
 - \`type\`: \`button\` за замовчуванням, для форми \`submit\`.
@@ -47,11 +46,11 @@ const description = `
 
 \`\`\`tsx
 import { Button } from "@/components/Button";
-import iconDownload from "@/assets/icon-download.svg";
+import { IconDownload } from "@/components/icons";
 
 <Button size="lg" onClick={openForm}>Написати мені</Button>
 
-<Button href="#contacts" variant="secondary" icon={iconDownload}>Завантажити CV</Button>
+<Button href="#contacts" variant="secondary" icon={<IconDownload />}>Завантажити CV</Button>
 
 <Button type="submit" disabled={!isReady} disabledHint="Заповніть усі поля, щоб надіслати.">
   Надіслати
@@ -64,7 +63,7 @@ type StoryArgs = {
   variant: 'primary' | 'secondary';
   size: 'md' | 'lg';
   href: string;
-  icon?: StaticImageData;
+  icon?: ReactNode;
   disabled: boolean;
   disabledHint: string;
 };
@@ -83,7 +82,7 @@ const meta: Meta<StoryArgs> = {
     variant: { control: 'select', options: ['primary', 'secondary'] },
     size: { control: 'select', options: ['md', 'lg'] },
     href: { control: 'text' },
-    icon: { control: 'select', options: ['none', 'download'], mapping: { none: undefined, download: iconDownload } },
+    icon: { control: 'select', options: ['none', 'download'], mapping: { none: undefined, download: <IconDownload /> } },
     disabled: { control: 'boolean' },
     disabledHint: { control: 'text' },
     children: { control: 'text' },

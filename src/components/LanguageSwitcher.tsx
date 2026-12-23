@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FocusEvent } from "react";
-import iconChevronDown from "../assets/icon-chevron-down.svg";
+import { IconChevronDown } from "./icons";
 
 const languages = [
   { code: "UA", available: true },
@@ -69,11 +69,7 @@ export function LanguageSwitcher({ defaultOpen = false }: LanguageSwitcherProps)
         } ${focusRing}`}
       >
         UA
-        <span
-          aria-hidden="true"
-          className={`size-3 shrink-0 bg-current mask-contain mask-center mask-no-repeat ${open ? "rotate-180" : ""}`}
-          style={{ maskImage: `url("${iconChevronDown.src}")` }}
-        />
+        <IconChevronDown className={`size-3 shrink-0 ${open ? "rotate-180" : ""}`} />
       </button>
       <div
         id={listId}

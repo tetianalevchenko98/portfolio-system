@@ -3,8 +3,8 @@ import coverEcoMealFarm from "@/assets/cover-ecomealfarm.png";
 import coverRedesign from "@/assets/cover-sokrates-redesign.png";
 import coverSokrates from "@/assets/cover-sokrates.png";
 import heroPhoto from "@/assets/hero-photo.png";
-import iconDownload from "@/assets/icon-download.svg";
 import { Button } from "@/components/Button";
+import { IconDownload } from "@/components/icons";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Navigation } from "@/components/Navigation";
 import { TextLink } from "@/components/TextLink";
@@ -71,7 +71,7 @@ export default function Home() {
                 <Button size="lg" href="#cases">
                   Переглянути кейси
                 </Button>
-                <Button size="lg" variant="secondary" href="#contacts" icon={iconDownload}>
+                <Button size="lg" variant="secondary" href="#contacts" icon={<IconDownload />}>
                   Завантажити CV
                 </Button>
               </div>
