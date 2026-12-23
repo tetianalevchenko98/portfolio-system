@@ -1,1 +1,63 @@
 @import "tailwindcss";
+
+/* Токени дизайн-системи. static: усі змінні потрапляють у CSS, навіть ще не використані. */
+@theme static {
+  /* Кольори. Стандартну палітру Tailwind скинуто. */
+  --color-*: initial;
+  --color-canvas: #f6f1ec; /* фон сторінки, підкладка обкладинки */
+  --color-surface: #ffffff; /* картки, текст на головній кнопці */
+  --color-line: #e4d9d2; /* розділювачі, рамки карток */
+  --color-accent: #5b2245;
+  --color-ink: #1e1a1d; /* основний текст */
+  --color-ink-muted: #5e5459; /* приглушений текст, межі другорядних кнопок і полів */
+  --color-danger: #b3321b; /* помилка */
+  --color-success: #3e8e5e; /* індикатор статусу */
+
+  /* Розміри тексту. caption пишеться великими літерами: клас uppercase. */
+  --text-*: initial;
+  --text-caption: 0.75rem; /* 12px */
+  --text-caption--line-height: 1rem;
+  --text-caption--letter-spacing: 0.08em;
+  --text-caption--font-weight: 700;
+  --text-body: 0.9375rem; /* 15px */
+  --text-body--line-height: 1.5;
+  --text-body--font-weight: 400;
+  --text-lead: 1.0625rem; /* 17px */
+  --text-lead--line-height: 1.6;
+  --text-lead--font-weight: 400;
+  --text-button: 1.0625rem; /* 17px */
+  --text-button--line-height: 1.5rem;
+  --text-button--font-weight: 600;
+  --text-label: 0.9375rem; /* 15px: меню, перемикач мови, посилання */
+  --text-label--line-height: 1.25rem;
+  --text-label--font-weight: 500;
+  --text-title: 1.5rem; /* 24px: назви карток, логотип */
+  --text-title--line-height: 2rem;
+  --text-title--font-weight: 600;
+  --text-heading: 2.25rem; /* 36px */
+  --text-heading--line-height: 1.1;
+  --text-heading--font-weight: 500;
+  --text-display: 3.625rem; /* 58px */
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.01em;
+  --text-display--font-weight: 500;
+
+  /* Радіуси */
+  --radius-*: initial;
+  --radius-control: 999px; /* кнопки, поля */
+  --radius-card: 20px; /* картки */
+
+  /* Пропорції картинок */
+  --aspect-cover: 8 / 3; /* обкладинка картки */
+  --aspect-portrait: 9 / 11; /* фото разом з аркою і контуром */
+
+  /* Лише для сторінок, не для компонентів */
+  --container-page: 80rem; /* 1280px, ширина контенту */
+  --spacing-section: 3rem; /* 48px, відстань між секціями */
+}
+
+/* Шрифти. Змінні --font-playfair і --font-manrope дає next/font (fonts.ts). */
+@theme inline {
+  --font-heading: var(--font-playfair), serif;
+  --font-body: var(--font-manrope), sans-serif;
+}

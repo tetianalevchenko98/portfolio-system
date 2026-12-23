@@ -1,0 +1,67 @@
+import { ColorItem, ColorPalette, Meta, Unstyled } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Tokens" />
+
+# Токени
+
+## Кольори
+
+<ColorPalette>
+  <ColorItem title="canvas" subtitle="фон сторінки" colors={{ canvas: 'var(--color-canvas)' }} />
+  <ColorItem title="surface" subtitle="картки" colors={{ surface: 'var(--color-surface)' }} />
+  <ColorItem title="line" subtitle="розділювачі, рамки карток" colors={{ line: 'var(--color-line)' }} />
+  <ColorItem title="accent" subtitle="акцент" colors={{ accent: 'var(--color-accent)' }} />
+  <ColorItem title="ink" subtitle="основний текст" colors={{ ink: 'var(--color-ink)' }} />
+  <ColorItem title="ink-muted" subtitle="приглушений текст, межі" colors={{ 'ink-muted': 'var(--color-ink-muted)' }} />
+  <ColorItem title="danger" subtitle="помилка" colors={{ danger: 'var(--color-danger)' }} />
+  <ColorItem title="success" subtitle="статус" colors={{ success: 'var(--color-success)' }} />
+</ColorPalette>
+
+## Текст
+
+<Unstyled>
+  <div className="flex flex-col gap-4 bg-canvas p-6 text-ink">
+    <div className="font-heading text-display">text-display: Створюю продукти</div>
+    <div className="font-heading text-heading">text-heading: Кейси</div>
+    <div className="font-heading text-title">text-title: Назва картки</div>
+    <div className="font-body text-lead">text-lead: Проєктую вебсайти, лендінги та застосунки</div>
+    <div className="font-body text-body">text-body: Дослідження, прототипи й інтерфейси</div>
+    <div className="font-body text-button">text-button: Переглянути кейси</div>
+    <div className="font-body text-label">text-label: Кейси · Про мене · Контакти</div>
+    <div className="font-body text-caption uppercase">text-caption: Мобільний застосунок</div>
+  </div>
+</Unstyled>
+
+## Радіуси
+
+<Unstyled>
+  <div className="flex gap-4 bg-canvas p-6 font-body text-label text-ink">
+    <div className="rounded-control border border-ink-muted px-6 py-3">rounded-control</div>
+    <div className="rounded-card border border-line bg-surface p-8">rounded-card</div>
+  </div>
+</Unstyled>
+
+## Пропорції
+
+<Unstyled>
+  <div className="grid grid-cols-2 items-start gap-4 bg-canvas p-6 font-body text-label text-ink">
+    <div className="aspect-cover border border-line bg-surface p-4">aspect-cover</div>
+    <div className="aspect-portrait border border-line bg-surface p-4">aspect-portrait</div>
+  </div>
+</Unstyled>
+
+## Відступи
+
+<Unstyled>
+  <div className="flex items-end gap-6 bg-canvas p-6 font-body text-label text-ink">
+    <div><div className="size-2 bg-accent" />2</div>
+    <div><div className="size-3 bg-accent" />3</div>
+    <div><div className="size-4 bg-accent" />4</div>
+    <div><div className="size-6 bg-accent" />6</div>
+    <div><div className="size-8 bg-accent" />8</div>
+  </div>
+</Unstyled>
+
+## Лише для сторінок
+
+`max-w-page` задає ширину контенту, `section` — відстань між секціями. У компонентах їх не використовуємо.

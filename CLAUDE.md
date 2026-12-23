@@ -14,7 +14,16 @@
 
 ## Токени
 
-_Заповнимо далі._
+Значення живуть лише в `@theme` у `src/app/globals.css`, шрифти підключені в `src/app/fonts.ts`. Стандартні кольори, розміри тексту й радіуси Tailwind скинуті.
+
+- Кольори: `canvas`, `surface`, `line`, `accent`, `ink`, `ink-muted`, `danger`, `success`.
+- Шрифти: `font-heading` (заголовки), `font-body` (решта).
+- Розміри тексту: `text-caption` (разом з `uppercase`), `text-body`, `text-lead`, `text-button`, `text-label`, `text-title`, `text-heading`, `text-display`.
+- Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки).
+- Пропорції: `aspect-cover`, `aspect-portrait`.
+- Лише для сторінок, не для компонентів: `max-w-page`, відступ `section` (наприклад, `gap-section`).
+- Відступи: тільки кроки 2, 3, 4, 6, 8 (8, 12, 16, 24, 32 px).
+- Фото з аркою й контуром — одна прозора картинка з Figma, без радіусів у коді.
 
 ## Компоненти
 
