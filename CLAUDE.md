@@ -1,10 +1,13 @@
 @AGENTS.md
 
-## Стек
+## Проєкт і стек
 
-- Next.js (App Router)
-- TypeScript
-- Tailwind CSS
+Сайт-портфоліо UI/UX-дизайнерки Тетяни Левченко з власною дизайн-системою. Мова інтерфейсу — українська (`lang="uk"`).
+
+- Next.js 16 (App Router, `cacheComponents`), React 19, TypeScript.
+- Tailwind CSS 4: токени в `@theme` у `src/app/globals.css`, `tailwind.config` немає.
+- Storybook 11 (`@storybook/nextjs-vite`, аддони docs і a11y).
+- Команди: `npm run dev`, `npm run build`, `npm run lint`, `npm run storybook`.
 
 ## Робота з Git
 
@@ -12,34 +15,84 @@
 - Нових гілок не створюй, поки я прямо не попрошу.
 - Пуш у `main` публікує сайт, тому перед пушем питай мене.
 
-## Токени
+## Кольори
 
-Значення живуть лише в `@theme` у `src/app/globals.css`, шрифти підключені в `src/app/fonts.ts`. Стандартні кольори, розміри тексту й радіуси Tailwind скинуті.
+Стандартну палітру Tailwind скинуто. Значення живуть лише в `@theme`.
 
-- Кольори: `canvas`, `surface`, `line`, `accent`, `ink`, `ink-muted`, `danger`, `success`.
-- Шрифти: `font-heading` (заголовки), `font-body` (решта).
-- Розміри тексту: `text-caption` (разом з `uppercase`), `text-body`, `text-lead`, `text-button`, `text-label`, `text-title`, `text-heading`, `text-display`.
-- Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки).
-- Пропорції: `aspect-cover`, `aspect-portrait`.
-- Лише для сторінок, не для компонентів: `max-w-page`, відступ `section` (наприклад, `gap-section`).
-- Відступи: тільки кроки 2, 3, 4, 6, 8 (8, 12, 16, 24, 32 px).
+| Токен | Для чого | Приклад |
+| --- | --- | --- |
+| `canvas` | фон сторінки, підкладка обкладинки, поточна мова в списку | `bg-canvas` |
+| `surface` | картки, поля, випадні меню, текст на головній кнопці | `bg-surface`, `text-surface` |
+| `line` | розділювачі, рамки карток і меню, фон вимкнених поля та головної кнопки | `border-line`, `bg-line` |
+| `accent` | головна кнопка, hover, контур фокусу, активний пункт меню | `bg-accent`, `text-accent` |
+| `ink` | основний текст, hover головної кнопки й поля | `text-ink`, `bg-ink` |
+| `ink-muted` | приглушений і вимкнений текст, межі другорядних кнопок і полів | `text-ink-muted`, `border-ink-muted` |
+| `danger` | помилка поля | `border-danger`, `text-danger` |
+| `success` | індикатор статусу «Відкрита до роботи» | `bg-success` |
+
+Межі полів і кнопок без заливки — `ink-muted`, не `line` (контраст).
+
+## Типографіка
+
+Шрифти підключені в `src/app/fonts.ts`: `font-heading` (Playfair Display, заголовки й логотип), `font-body` (Manrope, решта).
+
+Висота рядка, жирність і трекінг уже входять у токен розміру.
+
+| Клас | Розмір | Для чого |
+| --- | --- | --- |
+| `text-display` | 58px | головний заголовок на ширині від `md` |
+| `text-heading` | 36px | заголовки секцій, головний заголовок на вузькому екрані |
+| `text-title` | 24px | назви карток, логотип |
+| `text-lead` | 17px | підзаголовок, значення в полі |
+| `text-button` | 17px | кнопки |
+| `text-label` | 15px | меню, перемикач мови, посилання, підписи полів |
+| `text-body` | 15px | основний текст, пояснення й помилки |
+| `text-caption` | 12px | мітки, завжди з `uppercase` |
+
+Приклад: `font-heading text-heading md:text-display`.
+
+## Відступи, радіуси й пропорції
+
+- Відступи: `2` = 8px, `3` = 12px, `4` = 16px, `6` = 24px, `8` = 32px (`p-6`, `gap-2`, `mt-2`).
+- Радіуси: `rounded-control` (кнопки, поля, пункти меню), `rounded-card` (картки, випадні меню).
+- Пропорції: `aspect-cover` (8/3, обкладинка картки), `aspect-portrait` (9/11, фото з аркою).
+- Розкладка сторінки: `max-w-page` (1280px), `section` (48px, наприклад `gap-section`, `pt-section`).
 - Фото з аркою й контуром — одна прозора картинка з Figma, без радіусів у коді.
 
 ## Компоненти
 
-Лежать у `src/components/`, історія поруч. Повний опис — на сторінці docs у Storybook.
+Лежать у `src/components/`, історія поруч (`Button.stories.tsx`). Імпорт: `@/components/<Назва>`. Повний опис — на сторінці docs у Storybook. `className` і `style` компоненти не приймають.
 
-- **Button** (`@/components/Button`): кнопка для дій і помітних переходів. `variant`: `primary` (за замовчуванням) або `secondary`; `size`: `md` (за замовчуванням) або `lg`. З `href` рендериться як посилання `<a>` з тим самим виглядом (`target`, `rel`, `download` передаються далі), `disabled` тоді немає. Без `href`: `disabled` разом з `disabledHint` (пояснення під кнопкою). `icon`: одноколірний SVG з `src/assets`, стоїть після тексту й бере його колір.
-- **TextLink** (`@/components/TextLink`): другорядне текстове посилання. `href` обовʼязковий, решта атрибутів `a` передаються далі; для нової вкладки `target="_blank"` і `rel="noopener noreferrer"`. Для головного заклику бери `Button` з `href`.
-- **LanguageSwitcher** (`@/components/LanguageSwitcher`): перемикач мови в шапці, один раз на сторінці, стоїть після кнопки «Написати». Відкриває список UA / PL / EN, закривається Escape. PL і EN поки вимкнені з поясненням «Переклад незабаром». `defaultOpen` потрібен лише для Storybook.
-- **FormField** (`@/components/FormField`): однорядкове текстове поле з підписом над ним. `label` обовʼязковий; `error` разом з `errorText` (текст під полем); `disabled` (помилка тоді не показується). Решта атрибутів `input` передаються далі.
-- **WorkCard** (`@/components/WorkCard`): картка роботи, уся є посиланням на її сторінку. Обовʼязкові `href`, `cover` (імпортована картинка з `src/assets`), `category`, `title`, `description`; `coverAlt` за замовчуванням порожній. Назва має рівень `h3`, тому картки стоять під заголовком `h2`. Інших посилань і кнопок усередину не клади.
-- **Navigation** (`@/components/Navigation`): головне меню в шапці («Кейси», «Про мене», «Контакти»), один раз на сторінці. `active`: `cases`, `about` або `contacts`, за замовчуванням не заданий. Пункти ведуть на `/#cases`, `/#about`, `/#contacts`, тому секції головної мають такі `id`. На вузькому екрані згортається в кнопку «Меню»; притискається до правого краю свого місця.
+| Компонент | Варіанти й параметри | Стани |
+| --- | --- | --- |
+| `Button` — дії та помітні переходи | `variant`: `primary` (типово), `secondary`; `size`: `md` (типово), `lg`; `icon` (напр. `<IconDownload />`); з `href` стає `<a>` | default, hover, focus; `disabled` + `disabledHint` (лише без `href`) |
+| `TextLink` — другорядне посилання | `href` обовʼязковий | default, hover, focus |
+| `FormField` — однорядкове поле | `label` обовʼязковий; `error` + `errorText` | default, hover, focus, disabled, помилка (у вимкненому не показується) |
+| `WorkCard` — картка-посилання на роботу | `href`, `cover`, `category`, `title`, `description` обовʼязкові; `coverAlt` | default, hover, focus |
+| `Navigation` — головне меню | `active`: `cases`, `about`, `contacts` (типово немає) | default, hover, focus, активний; нижче `md` — кнопка «Меню» |
+| `LanguageSwitcher` — мова UA / PL / EN | `defaultOpen` (лише для Storybook) | default, hover, focus, відкритий; PL і EN вимкнені («Переклад незабаром») |
+
+- `Navigation` і `LanguageSwitcher` — по одному на сторінку, у шапці; перемикач стоїть після кнопки «Написати».
+- Пункти меню ведуть на `/#cases`, `/#about`, `/#contacts`: секції головної мають такі `id`.
+- `WorkCard` має `h3`, тому стоїть під `h2`; інших посилань і кнопок усередину не клади.
+- Для нової вкладки: `target="_blank"` і `rel="noopener noreferrer"`.
 
 ## Правила
 
-_Заповнимо далі._
+- Кольори, розміри тексту, радіуси й пропорції — тільки з токенів.
+- Класи кольорів, розмірів тексту й радіусів, яких немає в `@theme` (`text-white`, `bg-black`, `text-sm`, `rounded-lg`), не використовуй.
+- Відступи в компонентах — тільки кроки 2, 3, 4, 6, 8 (8, 12, 16, 24, 32px).
+- `max-w-page` і `section` — тільки на сторінках, не в компонентах.
+- Довільні значення в квадратних дужках (`p-[13px]`, `h-[150px]`, `text-[#...]`) заборонені.
+- Нових кольорів не додавай.
+- Готові компоненти використовуй замість нових.
+- Кожен інтерактивний елемент має стани default, hover, focus, disabled, а поле форми ще й помилку. Виняток: посилання не вимикають, недоступне посилання не показують.
+- Вимкнена кнопка — через `aria-disabled` (не `disabled`), з поясненням, звʼязаним через `aria-describedby`.
+- Картинки лежать в `src/assets/` і імпортуються: `import cover from "@/assets/cover-sokrates.png"`.
+- Іконки — вбудовані SVG з `fill`/`stroke="currentColor"` у `src/components/icons.tsx`, не маски й не файли.
+- Після змін у компоненті онови його історію й документацію в Storybook. Після змін у `@theme` — сторінку `src/foundations/Tokens.mdx`.
 
 ## Посилання
 
-- План сайту: `docs/Чернетка плану сайту-портфоліо.html`
+- План сайту: [docs/Чернетка плану сайту-портфоліо.html](docs/Чернетка%20плану%20сайту-портфоліо.html)
+- Storybook: https://portfolio-system-psi-three.vercel.app/storybook/ (опублікуємо на наступному кроці), локально http://localhost:6006 (`npm run storybook`).
