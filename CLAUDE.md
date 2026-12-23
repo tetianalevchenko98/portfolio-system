@@ -30,6 +30,7 @@
 Лежать у `src/components/`, історія поруч. Повний опис — на сторінці docs у Storybook.
 
 - **Button** (`@/components/Button`): кнопка для дій, не для переходу на іншу сторінку. `variant`: `primary` (за замовчуванням) або `secondary`; `size`: `md` (за замовчуванням) або `lg`; `disabled` разом з `disabledHint` (пояснення під кнопкою).
+- **FormField** (`@/components/FormField`): однорядкове текстове поле з підписом над ним. `label` обовʼязковий; `error` разом з `errorText` (текст під полем); `disabled` (помилка тоді не показується). Решта атрибутів `input` передаються далі.
 
 ## Правила
 
