@@ -95,4 +95,4 @@
 ## Посилання
 
 - План сайту: [docs/Чернетка плану сайту-портфоліо.html](docs/Чернетка%20плану%20сайту-портфоліо.html)
-- Storybook: https://portfolio-system-psi-three.vercel.app/storybook/ (опублікуємо на наступному кроці), локально http://localhost:6006 (`npm run storybook`).
+- Storybook: https://portfolio-system-psi-three.vercel.app/storybook/, локально http://localhost:6006 (`npm run storybook`).
