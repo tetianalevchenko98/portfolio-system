@@ -95,4 +95,5 @@
 ## Посилання
 
 - План сайту: [docs/Чернетка плану сайту-портфоліо.html](docs/Чернетка%20плану%20сайту-портфоліо.html)
+- Опис головної сторінки (секції, тексти, поведінка на 375–1440): [docs/homepage.md](docs/homepage.md)
 - Storybook: https://portfolio-system-psi-three.vercel.app/storybook/, локально http://localhost:6006 (`npm run storybook`).
