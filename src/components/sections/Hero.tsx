@@ -4,7 +4,7 @@ import { Button } from "@/components/Button";
 
 export function Hero() {
   return (
-    <section id="hero" className="flex flex-col items-center gap-section lg:grid lg:grid-cols-7 lg:gap-8">
+    <section id="hero" className="flex flex-col items-center gap-8 lg:grid lg:grid-cols-7">
       <div className="flex flex-col items-start gap-6 lg:col-span-5">
         <p className="flex flex-wrap items-center gap-3 text-label text-ink-muted">
           <span className="text-caption uppercase text-accent">UI/UX Designer</span>
