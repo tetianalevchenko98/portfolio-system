@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FocusEvent } from "react";
+import { Button } from "./Button";
 
 const items = [
   { id: "cases", href: "/#cases", label: "Кейси" },
@@ -54,13 +55,13 @@ export function Navigation({ active }: NavigationProps) {
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen(!open)}
-        className={`cursor-pointer rounded-control border border-ink-muted px-4 py-2 text-label text-ink hover:border-accent hover:bg-surface hover:text-accent md:hidden ${focusRing}`}
+        className={`cursor-pointer rounded-control border border-ink-muted px-4 py-2 text-label text-ink hover:border-accent hover:bg-surface hover:text-accent lg:hidden ${focusRing}`}
       >
         Меню
       </button>
       <ul
         id={menuId}
-        className={`${open ? "flex" : "hidden"} max-md:absolute max-md:top-full max-md:right-0 max-md:z-10 max-md:mt-2 max-md:w-max max-md:flex-col max-md:rounded-card max-md:border max-md:border-line max-md:bg-surface max-md:p-3 gap-2 md:flex`}
+        className={`${open ? "flex" : "hidden"} gap-2 max-lg:absolute max-lg:top-full max-lg:right-0 max-lg:z-10 max-lg:mt-2 max-lg:w-max max-lg:flex-col max-lg:rounded-card max-lg:border max-lg:border-line max-lg:bg-surface max-lg:p-3 lg:flex`}
       >
         {items.map((item) => (
           <li key={item.id}>
@@ -74,6 +75,12 @@ export function Navigation({ active }: NavigationProps) {
             </Link>
           </li>
         ))}
+        {/* Від lg кнопка «Написати» стоїть у шапці поруч із перемикачем мови. */}
+        <li className="flex flex-col lg:hidden">
+          <Button variant="secondary" href="/#contacts" onClick={() => setOpen(false)}>
+            Написати
+          </Button>
+        </li>
       </ul>
     </nav>
   );

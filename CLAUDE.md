@@ -69,10 +69,10 @@
 | `TextLink` — другорядне посилання | `href` обовʼязковий | default, hover, focus |
 | `FormField` — однорядкове поле | `label` обовʼязковий; `error` + `errorText` | default, hover, focus, disabled, помилка (у вимкненому не показується) |
 | `WorkCard` — картка-посилання на роботу | `href`, `cover`, `category`, `title`, `description` обовʼязкові; `coverAlt` | default, hover, focus |
-| `Navigation` — головне меню | `active`: `cases`, `about`, `contacts` (типово немає) | default, hover, focus, активний; нижче `md` — кнопка «Меню» |
+| `Navigation` — головне меню | `active`: `cases`, `about`, `contacts` (типово немає) | default, hover, focus, активний; нижче `lg` — кнопка «Меню», «Написати» всередині меню |
 | `LanguageSwitcher` — мова UA / PL / EN | `defaultOpen` (лише для Storybook) | default, hover, focus, відкритий; PL і EN вимкнені («Переклад незабаром») |
 
-- `Navigation` і `LanguageSwitcher` — по одному на сторінку, у шапці; перемикач стоїть після кнопки «Написати».
+- `Navigation` і `LanguageSwitcher` — по одному на сторінку, у шапці; перемикач стоїть після кнопки «Написати», а нижче `lg` — перед кнопкою «Меню».
 - Пункти меню ведуть на `/#cases`, `/#about`, `/#contacts`: секції головної мають такі `id`.
 - `WorkCard` має `h3`, тому стоїть під `h2`; інших посилань і кнопок усередину не клади.
 - Для нової вкладки: `target="_blank"` і `rel="noopener noreferrer"`.
