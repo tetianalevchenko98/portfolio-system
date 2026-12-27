@@ -7,6 +7,8 @@ type CommonProps = {
   error?: boolean;
   /** Текст помилки під полем: що не так і як виправити. Показується лише разом з `error`. */
   errorText?: string;
+  /** Підказка під полем. Поки показується помилка, замість підказки стоїть її текст. */
+  hint?: string;
   /** Вимикає поле. Помилка у вимкненому полі не показується. */
   disabled?: boolean;
 };
@@ -44,6 +46,7 @@ export function FormField({
   label,
   error = false,
   errorText,
+  hint,
   disabled = false,
   id,
   "aria-describedby": describedBy,
@@ -55,11 +58,13 @@ export function FormField({
   const errorId = `${inputId}-error`;
   const invalid = error && !disabled;
   const showError = invalid && Boolean(errorText);
+  const hintId = `${inputId}-hint`;
+  const showHint = !showError && Boolean(hint);
   const shared = {
     id: inputId,
     disabled,
     "aria-invalid": invalid || undefined,
-    "aria-describedby": [describedBy, showError && errorId].filter(Boolean).join(" ") || undefined,
+    "aria-describedby": [describedBy, showError && errorId, showHint && hintId].filter(Boolean).join(" ") || undefined,
     className: `${base} ${shapes[multiline ? "textarea" : "input"]} ${borders[invalid ? "error" : "default"]}`,
   };
 
@@ -72,6 +77,11 @@ export function FormField({
         <textarea rows={5} {...(props as TextareaHTMLAttributes<HTMLTextAreaElement>)} {...shared} />
       ) : (
         <input type="text" {...(props as InputHTMLAttributes<HTMLInputElement>)} {...shared} />
+      )}
+      {showHint && (
+        <p id={hintId} className="font-body text-body text-ink-muted">
+          {hint}
+        </p>
       )}
       {showError && (
         <p id={errorId} className="flex items-center gap-2 font-body text-body text-danger">

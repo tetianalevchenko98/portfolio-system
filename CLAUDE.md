@@ -65,9 +65,9 @@
 
 | Компонент | Варіанти й параметри | Стани |
 | --- | --- | --- |
-| `Button` — дії та помітні переходи | `variant`: `primary` (типово), `secondary`; `size`: `md` (типово), `lg`; `icon` (напр. `<IconDownload />`); з `href` стає `<a>` | default, hover, focus; `disabled` + `disabledHint` (лише без `href`) |
+| `Button` — дії та помітні переходи | `variant`: `primary` (типово), `secondary`; `size`: `md` (типово), `lg`; `icon` (напр. `<IconDownload />`); з `href` стає `<a>` | default, hover, focus; `disabled` + `disabledHint`, `fullWidth` (лише без `href`) |
 | `TextLink` — другорядне посилання | `href` обовʼязковий | default, hover, focus |
-| `FormField` — поле форми | `label` обовʼязковий; `multiline` (багаторядкове, для повідомлення; `rows`, типово 5); `error` + `errorText` (префікс «Помилка:» для скринрідерів додається сам); `id` (для посилань зі зведення помилок); `autoComplete` | default, hover, focus, disabled, помилка (у вимкненому не показується) |
+| `FormField` — поле форми | `label` обовʼязковий; `multiline` (багаторядкове, для повідомлення; `rows`, типово 5); `error` + `errorText` (префікс «Помилка:» для скринрідерів додається сам); `hint` (підказка під полем, поки немає помилки); `id` (для посилань зі зведення помилок); `autoComplete` | default, hover, focus, disabled, помилка (у вимкненому не показується) |
 | `WorkCard` — картка-посилання на роботу | `href`, `cover`, `category`, `title`, `description` обовʼязкові; `coverAlt`; `target="_blank"` (`rel` додається сам) | default, hover, focus |
 | `Navigation` — головне меню | `active`: `cases`, `about`, `contacts` (типово немає) | default, hover, focus, активний; нижче `lg` — кнопка «Меню», «Написати» всередині меню |
 | `LanguageSwitcher` — мова UA / PL / EN | `defaultOpen` (лише для Storybook) | default, hover, focus, відкритий; PL і EN вимкнені («Переклад незабаром») |

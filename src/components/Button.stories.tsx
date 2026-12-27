@@ -15,6 +15,7 @@ const description = `
 - \`icon\`: не задана за замовчуванням. Вбудований SVG з \`@/components/icons\`, стоїть після тексту й бере його колір.
 - \`disabled\`: \`false\` за замовчуванням. Лише для кнопки: разом з \`href\` не передається.
 - \`disabledHint\`: пояснення під вимкненою кнопкою. Передавай його щоразу, коли кнопка може бути вимкненою.
+- \`fullWidth\`: \`false\` за замовчуванням. З \`true\` кнопка розтягується, якщо батьківський блок розтягує вміст (колонка \`flex\`); у ряду лишається за шириною тексту. Лише для кнопки.
 - \`type\`: \`button\` за замовчуванням, для форми \`submit\`.
 - Решта атрибутів \`button\` або \`a\` (\`onClick\`, \`aria-label\` тощо) передаються далі. \`className\` і \`style\` не приймаються.
 
@@ -66,6 +67,7 @@ type StoryArgs = {
   icon?: ReactNode;
   disabled: boolean;
   disabledHint: string;
+  fullWidth: boolean;
 };
 
 const meta: Meta<StoryArgs> = {
@@ -76,14 +78,22 @@ const meta: Meta<StoryArgs> = {
     docs: { description: { component: description } },
   },
   // Порожній href означає кнопку, заповнений: посилання (без disabled).
-  render: ({ href, disabled, disabledHint, ...args }) =>
-    href ? <Button {...args} href={href} /> : <Button {...args} disabled={disabled} disabledHint={disabledHint} />,
+  render: ({ href, disabled, disabledHint, fullWidth, ...args }) =>
+    href ? (
+      <Button {...args} href={href} />
+    ) : (
+      // Колонка flex, щоб було видно дію fullWidth.
+      <div className="flex flex-col">
+        <Button {...args} disabled={disabled} disabledHint={disabledHint} fullWidth={fullWidth} />
+      </div>
+    ),
   argTypes: {
     variant: { control: 'select', options: ['primary', 'secondary'] },
     size: { control: 'select', options: ['md', 'lg'] },
     href: { control: 'text' },
     icon: { control: 'select', options: ['none', 'download'], mapping: { none: undefined, download: <IconDownload /> } },
     disabled: { control: 'boolean' },
+    fullWidth: { control: 'boolean' },
     disabledHint: { control: 'text' },
     children: { control: 'text' },
   },
@@ -93,6 +103,7 @@ const meta: Meta<StoryArgs> = {
     size: 'md',
     href: '',
     disabled: false,
+    fullWidth: false,
     disabledHint: 'Форма тимчасово недоступна.',
   },
 };

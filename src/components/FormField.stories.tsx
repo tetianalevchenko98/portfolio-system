@@ -9,6 +9,7 @@ const description = `
 - \`label\`: підпис над полем, обовʼязковий.
 - \`error\`: \`false\` за замовчуванням.
 - \`errorText\`: текст помилки під полем. Показується лише разом з \`error\`. Передавай його щоразу з \`error\`, щоб помилку було зрозуміло не тільки за кольором.
+- \`hint\`: підказка під полем, наприклад про ліміт символів. Поки є помилка, замість неї показується текст помилки. Звʼязана з полем через \`aria-describedby\`.
 - \`disabled\`: \`false\` за замовчуванням.
 - \`multiline\`: \`false\` за замовчуванням. З \`true\` поле стає багаторядковим (\`textarea\`).
 - \`rows\`: висота багаторядкового поля в рядках, \`5\` за замовчуванням. Тільки разом з \`multiline\`.
@@ -37,7 +38,7 @@ const description = `
 ### Токени
 
 - Кольори: \`surface\`, \`ink\`, \`ink-muted\`, \`line\`, \`accent\`, \`danger\`.
-- Текст: \`text-label\` (підпис), \`text-lead\` (значення), \`text-body\` (помилка), \`font-body\`.
+- Текст: \`text-label\` (підпис), \`text-lead\` (значення), \`text-body\` (помилка, підказка), \`font-body\`.
 - Радіуси: \`rounded-control\` (однорядкове), \`rounded-card\` (багаторядкове).
 - Відступи: кроки 2, 3, 6.
 
@@ -54,7 +55,7 @@ import { FormField } from "@/components/FormField";
 
 <FormField label="Імʼя" name="name" autoComplete="name" />
 
-<FormField label="Повідомлення" name="message" multiline />
+<FormField label="Повідомлення" name="message" multiline hint="До 1000 символів" />
 
 <FormField
   id="email"
@@ -79,6 +80,7 @@ const meta = {
     label: { control: 'text' },
     multiline: { control: 'boolean' },
     defaultValue: { control: 'text', description: 'Значення поля. Порожнє значення: поле не заповнене.' },
+    hint: { control: 'text' },
     error: { control: 'boolean' },
     errorText: { control: 'text' },
     disabled: { control: 'boolean' },
@@ -87,6 +89,7 @@ const meta = {
     label: 'Пошта',
     multiline: false,
     defaultValue: '',
+    hint: '',
     error: false,
     errorText: 'Перевірте адресу: у ній має бути знак @.',
     disabled: false,

@@ -18,6 +18,8 @@ type ActionProps = CommonProps &
     disabled?: boolean;
     /** Пояснення під вимкненою кнопкою: чому вона недоступна. Показується лише разом з `disabled`. */
     disabledHint?: string;
+    /** Дозволяє кнопці розтягнутися на ширину батьківського блоку. Для посилання не застосовується. */
+    fullWidth?: boolean;
   };
 
 type LinkProps = CommonProps &
@@ -26,6 +28,7 @@ type LinkProps = CommonProps &
     href: string;
     disabled?: never;
     disabledHint?: never;
+    fullWidth?: never;
   };
 
 export type ButtonProps = ActionProps | LinkProps;
@@ -70,6 +73,7 @@ export function Button(props: ButtonProps) {
     icon,
     disabled = false,
     disabledHint,
+    fullWidth = false,
     type = "button",
     onClick,
     "aria-describedby": describedBy,
@@ -89,7 +93,7 @@ export function Button(props: ButtonProps) {
   }
 
   return (
-    <div className="inline-flex flex-col items-start gap-2">
+    <div className={`inline-flex flex-col gap-2 ${fullWidth ? "items-stretch" : "items-start"}`}>
       <button
         {...buttonProps}
         type={type}
