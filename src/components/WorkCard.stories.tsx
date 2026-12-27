@@ -10,6 +10,8 @@ const description = `
 ### Параметри
 
 - \`href\`: адреса сторінки роботи, обовʼязковий.
+- \`target\`: \`_blank\` відкриває роботу в новій вкладці, за замовчуванням не задано.
+- \`rel\`: для \`_blank\` сам стає \`noopener noreferrer\`, вказувати не треба.
 - \`cover\`: імпортована картинка з \`src/assets\`, пропорція \`aspect-cover\`, обовʼязковий.
 - \`coverAlt\`: опис обкладинки, за замовчуванням порожній (картинка декоративна).
 - \`category\`: мітка категорії, обовʼязковий.
@@ -38,6 +40,7 @@ const description = `
 - У списку робіт або кейсів, коли картка веде на окрему сторінку.
 - Не використовуй для дій (для цього є \`Button\`) і для блоків без переходу.
 - Не клади всередину інші посилання чи кнопки: уся картка вже посилання.
+- Для зовнішньої сторінки (наприклад Behance) додай \`target="_blank"\`.
 - Назва має рівень \`h3\`, тому став картки під заголовком секції \`h2\`.
 
 ### Як брати в код
@@ -48,6 +51,16 @@ import cover from "@/assets/cover-sokrates.png";
 
 <WorkCard
   href="/cases/sokrates"
+  cover={cover}
+  category="Мобільний застосунок"
+  title="Sokrates"
+  description="Застосунок для підготовки польських випускників до матури."
+/>
+
+// Зовнішня робота в новій вкладці
+<WorkCard
+  href="https://www.behance.net/gallery/241516621/Education-App"
+  target="_blank"
   cover={cover}
   category="Мобільний застосунок"
   title="Sokrates"
@@ -76,6 +89,12 @@ const meta = {
     title: { control: 'text' },
     description: { control: 'text' },
     href: { control: 'text' },
+    target: {
+      control: 'inline-radio',
+      options: ['та сама вкладка', '_blank'],
+      mapping: { 'та сама вкладка': undefined, _blank: '_blank' },
+    },
+    rel: { control: false },
   },
   args: {
     href: '#',
@@ -89,7 +108,7 @@ const meta = {
   // Ширина як у картки в макеті (три в ряд).
   decorators: [
     (Story) => (
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Story />
       </div>
     ),

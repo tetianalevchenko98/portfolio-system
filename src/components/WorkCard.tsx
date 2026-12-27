@@ -14,19 +14,34 @@ export type WorkCardProps = {
   title: string;
   /** Короткий опис, одне-два речення. */
   description: string;
+  /** `_blank` відкриває роботу в новій вкладці. */
+  target?: "_blank";
+  /** Звʼязок із цільовою сторінкою. Для `_blank` типово `noopener noreferrer`. */
+  rel?: string;
 };
 
 /** Картка роботи дизайн-системи. */
-export function WorkCard({ href, cover, coverAlt = "", category, title, description }: WorkCardProps) {
+export function WorkCard({
+  href,
+  cover,
+  coverAlt = "",
+  category,
+  title,
+  description,
+  target,
+  rel = target === "_blank" ? "noopener noreferrer" : undefined,
+}: WorkCardProps) {
   return (
     <Link
       href={href}
+      target={target}
+      rel={rel}
       className="group flex h-full w-full flex-col overflow-hidden rounded-card border border-line bg-surface font-body hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       <Image
         src={cover}
         alt={coverAlt}
-        sizes="(min-width: 768px) 33vw, 100vw"
+        sizes="(min-width: 1024px) 33vw, 100vw"
         className="aspect-cover w-full bg-canvas object-cover"
       />
       <span className="flex flex-col gap-2 p-6">
