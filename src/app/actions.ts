@@ -1,5 +1,7 @@
 "use server";
 
+import { Resend } from "resend";
+
 export type ContactField = "name" | "email" | "message";
 
 export type ContactState =
@@ -11,7 +13,38 @@ export type ContactState =
 const MESSAGE_LIMIT = 1000;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** Перевіряє заявку. Листа поки не надсилає: це наступний крок. */
+const sender = "Портфоліо <onboarding@resend.dev>";
+const recipient = "tetiana.levchenko.work@gmail.com";
+
+// Помилку видно в терміналі dev-сервера й у логах Vercel. Ключ із тексту вирізаємо.
+function logFailure(error: unknown) {
+  const details = error instanceof Error ? `${error.name}: ${error.message}` : JSON.stringify(error);
+  console.error("Заявку не надіслано:", details.replace(/(Bearer\s+|re_)[^\s"']+/g, "***"));
+}
+
+async function sendLetter(name: string, email: string, message: string): Promise<boolean> {
+  try {
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) throw new Error("Не задано змінну RESEND_API_KEY");
+
+    const resend = new Resend(apiKey);
+    const { error } = await resend.emails.send({
+      from: sender,
+      to: recipient,
+      replyTo: email,
+      subject: `Заявка з сайту від ${name.replace(/\s+/g, " ")}`,
+      text: `Ім'я: ${name}\nПошта: ${email}\n\nПовідомлення:\n${message}`,
+    });
+
+    if (error) logFailure(error);
+    return !error;
+  } catch (error) {
+    logFailure(error);
+    return false;
+  }
+}
+
+/** Перевіряє заявку й надсилає її листом. */
 export async function sendApplication(_previous: ContactState, formData: FormData): Promise<ContactState> {
   // Пастка для ботів: відповідаємо як на успіх і нічого не робимо.
   if (formData.get("form_check")) return { status: "success" };
@@ -32,5 +65,7 @@ export async function sendApplication(_previous: ContactState, formData: FormDat
   if (!message) errors.message = "Введіть повідомлення";
   else if (message.length > MESSAGE_LIMIT) errors.message = "Повідомлення має бути не довшим за 1000 символів";
 
-  return Object.keys(errors).length > 0 ? { status: "invalid", errors } : { status: "success" };
+  if (Object.keys(errors).length > 0) return { status: "invalid", errors };
+
+  return { status: (await sendLetter(name, email, message)) ? "success" : "failed" };
 }

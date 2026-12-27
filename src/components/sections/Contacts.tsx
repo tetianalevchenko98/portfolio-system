@@ -27,11 +27,14 @@ export function Contacts() {
   // Керовані поля: React 19 не стирає введене після виклику action.
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const summaryRef = useRef<HTMLDivElement>(null);
+  const statusRef = useRef<HTMLDivElement>(null);
   const errors = state.status === "invalid" ? state.errors : {};
   const sent = state.status === "success";
 
   useEffect(() => {
     if (state.status === "invalid") summaryRef.current?.focus();
+    // Повідомлення про збій стоїть над формою, а кнопка внизу: прокручуємо до нього.
+    if (state.status === "failed") statusRef.current?.scrollIntoView({ block: "center" });
   }, [state]);
 
   function fieldProps(field: ContactField) {
@@ -86,6 +89,12 @@ export function Contacts() {
           </div>
         )}
 
+        {/* Контейнер є на сторінці завжди, щоб скринрідер оголосив новий текст. */}
+        <div ref={statusRef} role="status">
+          {sent && <p className="text-lead">{successText}</p>}
+          {state.status === "failed" && !pending && <p className="mb-6 text-body text-danger">{failureText}</p>}
+        </div>
+
         {!sent && (
           <form noValidate action={formAction} onSubmit={preventResubmit} className="flex flex-col gap-6">
             <FormField label="Ваше ім'я" autoComplete="name" {...fieldProps("name")} />
@@ -110,11 +119,6 @@ export function Contacts() {
           </form>
         )}
 
-        {/* Контейнер є на сторінці завжди, щоб скринрідер оголосив новий текст. */}
-        <div role="status">
-          {sent && <p className="text-lead">{successText}</p>}
-          {state.status === "failed" && !pending && <p className="mt-6 text-body text-danger">{failureText}</p>}
-        </div>
       </div>
     </section>
   );
