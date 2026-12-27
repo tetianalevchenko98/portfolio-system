@@ -10,13 +10,14 @@ export function Hero() {
           <span className="text-caption uppercase text-accent">UI/UX Designer</span>
           <span aria-hidden="true" className="size-1 rounded-control bg-ink-muted" />
           <span>Краків, Польща</span>
-          <span aria-hidden="true" className="size-1 rounded-control bg-ink-muted" />
-          <span className="flex items-center gap-2">
+          {/* До md статус доступності в окремому рядку, тому крапки перед ним немає. */}
+          <span aria-hidden="true" className="hidden size-1 rounded-control bg-ink-muted md:block" />
+          <span className="flex w-full items-center gap-2 md:w-auto">
             <span aria-hidden="true" className="size-2 rounded-control bg-success" />
             Відкрита до роботи: full-time
           </span>
         </p>
-        <h1 className="font-heading text-heading md:text-display lg:w-11/12">
+        <h1 className="font-heading text-heading lg:text-display lg:w-11/12">
           Створюю для бізнесу й освітніх проєктів продукти, якими легко користуватися
         </h1>
         <p className="text-lead text-ink-muted lg:w-2/3">
