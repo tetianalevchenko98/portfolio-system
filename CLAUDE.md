@@ -54,7 +54,7 @@
 ## Відступи, радіуси й пропорції
 
 - Відступи: `2` = 8px, `3` = 12px, `4` = 16px, `6` = 24px, `8` = 32px (`p-6`, `gap-2`, `mt-2`).
-- Радіуси: `rounded-control` (кнопки, поля, пункти меню), `rounded-card` (картки, випадні меню).
+- Радіуси: `rounded-control` (кнопки, однорядкові поля, пункти меню), `rounded-card` (картки, випадні меню, багаторядкове поле).
 - Пропорції: `aspect-cover` (8/3, обкладинка картки), `aspect-portrait` (9/11, фото з аркою).
 - Розкладка сторінки: `max-w-page` (1280px), `section` (48px, наприклад `gap-section`, `pt-section`).
 - Фото з аркою й контуром — одна прозора картинка з Figma, без радіусів у коді.
@@ -67,7 +67,7 @@
 | --- | --- | --- |
 | `Button` — дії та помітні переходи | `variant`: `primary` (типово), `secondary`; `size`: `md` (типово), `lg`; `icon` (напр. `<IconDownload />`); з `href` стає `<a>` | default, hover, focus; `disabled` + `disabledHint` (лише без `href`) |
 | `TextLink` — другорядне посилання | `href` обовʼязковий | default, hover, focus |
-| `FormField` — однорядкове поле | `label` обовʼязковий; `error` + `errorText` | default, hover, focus, disabled, помилка (у вимкненому не показується) |
+| `FormField` — поле форми | `label` обовʼязковий; `multiline` (багаторядкове, для повідомлення; `rows`, типово 5); `error` + `errorText` (префікс «Помилка:» для скринрідерів додається сам); `id` (для посилань зі зведення помилок); `autoComplete` | default, hover, focus, disabled, помилка (у вимкненому не показується) |
 | `WorkCard` — картка-посилання на роботу | `href`, `cover`, `category`, `title`, `description` обовʼязкові; `coverAlt`; `target="_blank"` (`rel` додається сам) | default, hover, focus |
 | `Navigation` — головне меню | `active`: `cases`, `about`, `contacts` (типово немає) | default, hover, focus, активний; нижче `lg` — кнопка «Меню», «Написати» всередині меню |
 | `LanguageSwitcher` — мова UA / PL / EN | `defaultOpen` (лише для Storybook) | default, hover, focus, відкритий; PL і EN вимкнені («Переклад незабаром») |
