@@ -15,7 +15,7 @@ const description = `
 - \`icon\`: не задана за замовчуванням. Вбудований SVG з \`@/components/icons\`, стоїть після тексту й бере його колір.
 - \`disabled\`: \`false\` за замовчуванням. Лише для кнопки: разом з \`href\` не передається.
 - \`disabledHint\`: пояснення під вимкненою кнопкою. Передавай його щоразу, коли кнопка може бути вимкненою.
-- \`fullWidth\`: \`false\` за замовчуванням. З \`true\` кнопка розтягується, якщо батьківський блок розтягує вміст (колонка \`flex\`); у ряду лишається за шириною тексту. Лише для кнопки.
+- \`fullWidth\`: \`false\` за замовчуванням. З \`true\` кнопка без \`href\` розтягується, якщо батьківський блок розтягує вміст (колонка \`flex\`), а в ряду лишається за шириною тексту; з \`href\` посилання займає всю ширину батьківського блоку. Щоб від \`md\` кнопка була за шириною тексту, звузь обгортку на сторінці.
 - \`type\`: \`button\` за замовчуванням, для форми \`submit\`.
 - Решта атрибутів \`button\` або \`a\` (\`onClick\`, \`aria-label\` тощо) передаються далі. \`className\` і \`style\` не приймаються.
 
@@ -53,6 +53,11 @@ import { IconDownload } from "@/components/icons";
 
 <Button href="#contacts" variant="secondary" icon={<IconDownload />}>Завантажити CV</Button>
 
+{/* На всю ширину до md, далі за шириною тексту: ширину обмежує обгортка */}
+<div className="md:w-max">
+  <Button href="/#contacts" size="lg" fullWidth>Написати мені</Button>
+</div>
+
 <Button type="submit" disabled={!isReady} disabledHint="Заповніть усі поля, щоб надіслати.">
   Надіслати
 </Button>
@@ -80,7 +85,9 @@ const meta: Meta<StoryArgs> = {
   // Порожній href означає кнопку, заповнений: посилання (без disabled).
   render: ({ href, disabled, disabledHint, fullWidth, ...args }) =>
     href ? (
-      <Button {...args} href={href} />
+      <div className="flex flex-col items-start">
+        <Button {...args} href={href} fullWidth={fullWidth} />
+      </div>
     ) : (
       // Колонка flex, щоб було видно дію fullWidth.
       <div className="flex flex-col">

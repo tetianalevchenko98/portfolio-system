@@ -9,6 +9,8 @@ type CommonProps = {
   size?: "md" | "lg";
   /** Іконка після тексту: вбудований SVG з `./icons`. Бере колір тексту. */
   icon?: ReactNode;
+  /** Дозволяє кнопці чи посиланню розтягнутися на ширину батьківського блоку. */
+  fullWidth?: boolean;
 };
 
 type ActionProps = CommonProps &
@@ -18,8 +20,6 @@ type ActionProps = CommonProps &
     disabled?: boolean;
     /** Пояснення під вимкненою кнопкою: чому вона недоступна. Показується лише разом з `disabled`. */
     disabledHint?: string;
-    /** Дозволяє кнопці розтягнутися на ширину батьківського блоку. Для посилання не застосовується. */
-    fullWidth?: boolean;
   };
 
 type LinkProps = CommonProps &
@@ -28,7 +28,6 @@ type LinkProps = CommonProps &
     href: string;
     disabled?: never;
     disabledHint?: never;
-    fullWidth?: never;
   };
 
 export type ButtonProps = ActionProps | LinkProps;
@@ -58,9 +57,9 @@ export function Button(props: ButtonProps) {
   const hintId = useId();
 
   if (props.href !== undefined) {
-    const { variant = "primary", size = "md", icon, children, ...anchorProps } = props;
+    const { variant = "primary", size = "md", icon, fullWidth = false, children, ...anchorProps } = props;
     return (
-      <a {...anchorProps} className={`${base} ${sizes[size]} ${variants[variant].enabled}`}>
+      <a {...anchorProps} className={`${base} ${sizes[size]} ${variants[variant].enabled} ${fullWidth ? "w-full" : ""}`}>
         {children}
         {icon}
       </a>

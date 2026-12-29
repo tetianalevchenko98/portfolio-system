@@ -65,7 +65,7 @@
 
 | Компонент | Варіанти й параметри | Стани |
 | --- | --- | --- |
-| `Button` — дії та помітні переходи | `variant`: `primary` (типово), `secondary`; `size`: `md` (типово), `lg`; `icon` (напр. `<IconDownload />`); з `href` стає `<a>` | default, hover, focus; `disabled` + `disabledHint`, `fullWidth` (лише без `href`) |
+| `Button` — дії та помітні переходи | `variant`: `primary` (типово), `secondary`; `size`: `md` (типово), `lg`; `icon` (напр. `<IconDownload />`); з `href` стає `<a>` | default, hover, focus; `disabled` + `disabledHint` (лише без `href`), `fullWidth` |
 | `TextLink` — другорядне посилання | `href` обовʼязковий | default, hover, focus |
 | `FormField` — поле форми | `label` обовʼязковий; `multiline` (багаторядкове, для повідомлення; `rows`, типово 5); `error` + `errorText` (префікс «Помилка:» для скринрідерів додається сам); `hint` (підказка під полем, поки немає помилки); `id` (для посилань зі зведення помилок); `autoComplete` | default, hover, focus, disabled, помилка (у вимкненому не показується) |
 | `WorkCard` — картка-посилання на роботу | `href`, `cover`, `category`, `title`, `description` обовʼязкові; `coverAlt`; `target="_blank"` (`rel` додається сам) | default, hover, focus |
@@ -107,4 +107,5 @@
 - План сайту: [docs/Чернетка плану сайту-портфоліо.html](docs/Чернетка%20плану%20сайту-портфоліо.html)
 - Опис головної сторінки (секції, тексти, поведінка на 375–1440): [docs/homepage.md](docs/homepage.md)
 - Спільне для всіх сторінок (навігація і футер): [docs/layout.md](docs/layout.md).
+- Опис сторінки «Про мене» (`/about`): [docs/about.md](docs/about.md). Має перевагу над планом сайту.
 - Storybook: https://portfolio-system-psi-three.vercel.app/storybook/, локально http://localhost:6006 (`npm run storybook`).
