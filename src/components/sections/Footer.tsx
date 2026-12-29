@@ -2,11 +2,19 @@ import { TextLink } from "@/components/TextLink";
 
 const email = "tetiana.levchenko.work@gmail.com";
 
+const pages = [
+  { label: "Про мене", href: "/about" },
+  { label: "Контакти", href: "/contact" },
+];
+
 const profiles = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/tetianalevchenko/" },
   { label: "Behance", href: "https://www.behance.net/tetianalevchenko" },
   { label: "Telegram", href: "https://t.me/tetiana_levchenko1" },
 ];
+
+// Поле натискання посилання: не менше 24px заввишки. TextLink не приймає className.
+const hitArea = "*:inline-block *:py-2";
 
 export function Footer() {
   return (
@@ -15,12 +23,17 @@ export function Footer() {
       id="footer"
       className="flex flex-col items-start gap-4 border-t border-line pt-6 md:flex-row md:flex-wrap md:items-center md:gap-x-4 md:gap-y-3 lg:gap-x-6"
     >
-      <ul className="flex flex-col items-start gap-4 md:flex-row md:flex-wrap md:items-center md:gap-x-4 md:gap-y-3 lg:gap-x-6">
-        <li>
+      <ul className="flex flex-col items-start gap-2 md:flex-row md:flex-wrap md:items-center md:gap-x-4 lg:gap-x-6">
+        {pages.map((page) => (
+          <li key={page.href} className={hitArea}>
+            <TextLink href={page.href}>{page.label}</TextLink>
+          </li>
+        ))}
+        <li className={hitArea}>
           <TextLink href={`mailto:${email}`}>{email}</TextLink>
         </li>
         {profiles.map((profile) => (
-          <li key={profile.label}>
+          <li key={profile.label} className={hitArea}>
             <TextLink href={profile.href} target="_blank" rel="noopener noreferrer">
               {profile.label}
             </TextLink>

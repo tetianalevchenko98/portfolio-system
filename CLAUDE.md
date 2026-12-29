@@ -65,15 +65,15 @@
 
 | Компонент | Варіанти й параметри | Стани |
 | --- | --- | --- |
-| `Button` — дії та помітні переходи | `variant`: `primary` (типово), `secondary`; `size`: `md` (типово), `lg`; `icon` (напр. `<IconDownload />`); з `href` стає `<a>` | default, hover, focus; `disabled` + `disabledHint` (лише без `href`), `fullWidth` |
+| `Button` — дії та помітні переходи | `variant`: `primary` (типово), `secondary`; `size`: `md` (типово), `lg`; `icon` (напр. `<IconDownload />`); з `href` стає посиланням (`/...` через `Link`, решта `<a>`) | default, hover, focus; `disabled` + `disabledHint` (лише без `href`), `fullWidth` |
 | `TextLink` — другорядне посилання | `href` обовʼязковий | default, hover, focus |
 | `FormField` — поле форми | `label` обовʼязковий; `multiline` (багаторядкове, для повідомлення; `rows`, типово 5); `error` + `errorText` (префікс «Помилка:» для скринрідерів додається сам); `hint` (підказка під полем, поки немає помилки); `id` (для посилань зі зведення помилок); `autoComplete` | default, hover, focus, disabled, помилка (у вимкненому не показується) |
 | `WorkCard` — картка-посилання на роботу | `href`, `cover`, `category`, `title`, `description` обовʼязкові; `coverAlt`; `target="_blank"` (`rel` додається сам) | default, hover, focus |
-| `Navigation` — головне меню | `active`: `cases`, `about`, `contacts` (типово немає) | default, hover, focus, активний; нижче `lg` — кнопка «Меню», «Написати» всередині меню |
+| `Navigation` — ім'я, головне меню й «Написати» | `children` (перемикач мови); `defaultOpen` (лише для Storybook); активний пункт визначає сам через `usePathname` | default, hover, focus, активний (`aria-current="page"`); нижче `lg` — кнопка-іконка «Меню» (disclosure), «Написати» всередині меню |
 | `LanguageSwitcher` — мова UA / PL / EN | `defaultOpen` (лише для Storybook) | default, hover, focus, відкритий; PL і EN вимкнені («Переклад незабаром») |
 
-- `Navigation` і `LanguageSwitcher` — по одному на сторінку, у шапці; перемикач стоїть після кнопки «Написати», а нижче `lg` — перед кнопкою «Меню».
-- Пункти меню ведуть на `/#cases`, `/#about`, `/#contacts`: секції головної мають такі `id`.
+- `Navigation` і `LanguageSwitcher` — по одному на сторінку, у шапці: `<Navigation><LanguageSwitcher /></Navigation>`; перемикач стоїть після кнопки «Написати», а нижче `lg` — перед кнопкою «Меню».
+- Меню веде: ім'я → `/`, «Кейси» → `/#cases` (секція головної з `id="cases"`), «Про мене» → `/about`, «Контакти» → `/contact`; «Написати» → Telegram у новій вкладці.
 - `WorkCard` має `h3`, тому стоїть під `h2`; інших посилань і кнопок усередину не клади.
 - Для нової вкладки: `target="_blank"` і `rel="noopener noreferrer"`.
 

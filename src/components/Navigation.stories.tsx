@@ -1,28 +1,34 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { Navigation } from './Navigation';
 
 const description = `
-Головне меню сайту з шапки: «Кейси», «Про мене», «Контакти». Пункти ведуть до секцій головної сторінки. На вузькому екрані в меню є ще кнопка «Написати».
+Головна навігація сайту з шапки: імʼя-посилання (\`/\`), «Кейси» (\`/#cases\`), «Про мене» (\`/about\`), «Контакти» (\`/contact\`) і кнопка «Написати», що відкриває Telegram у новій вкладці. Внутрішні переходи йдуть через \`Link\`.
 
 ### Параметри
 
-- \`active\`: \`cases\`, \`about\` або \`contacts\`. За замовчуванням не заданий: жоден пункт не виділений.
+- \`children\`: перемикач мови. Стоїть після кнопки «Написати», а нижче \`lg\` перед кнопкою «Меню».
+- \`defaultOpen\`: меню відкрите при першому показі. Лише для Storybook.
 
-Пункти та їхні адреси (\`/#cases\`, \`/#about\`, \`/#contacts\`) задані в компоненті. На головній секції повинні мати такі самі \`id\`.
+Активний пункт компонент визначає сам за адресою сторінки (\`usePathname\`): на \`/\` це імʼя, на \`/about\` «Про мене», на \`/contact\` «Контакти». На головній повинна бути секція з \`id="cases"\`.
 
 ### Варіанти і стани
 
 - **default**: текст \`ink\`, без підкреслення.
-- **hover**: текст \`accent\` і підкреслення.
-- **focus**: контур \`accent\` навколо пункту, видно лише з клавіатури (10,6:1 на \`canvas\`).
-- **активний**: текст \`accent\`, постійне підкреслення й \`aria-current="location"\`.
-- **вузький екран** (вужче за точку \`lg\`, 1024 px): замість пунктів кнопка «Меню». У меню після пунктів стоїть кнопка «Написати» (\`Button\`, \`secondary\`), веде на \`/#contacts\`; від \`lg\` її в меню немає, бо вона стоїть у шапці. Відкрите меню лежить поверх вмісту і не зсуває сторінку. Закривається клавішею Escape (фокус повертається на кнопку), повторним натисканням на кнопку, вибором пункту або переходом клавішею Tab за межі меню.
+- **hover**: текст \`accent\` і підкреслення (імʼя: лише \`accent\`).
+- **focus**: контур \`accent\`, видно лише з клавіатури.
+- **активний**: текст \`accent\`, постійне підкреслення й \`aria-current="page"\`.
+- **disabled**: не потрібен. Пункти є посиланнями, а кнопку «Меню» ніколи не вимикають.
+
+### Вузький екран (нижче \`lg\`, 1024 px)
+
+Замість пунктів стоїть кнопка з іконкою та доступною назвою «Меню» (патерн disclosure: \`aria-expanded\`, \`aria-controls\`). Відкрите меню лежить поверх вмісту, після пунктів у ньому кнопка «Написати». Enter і пробіл відкривають і закривають, Tab і Shift+Tab ходять по пунктах. Меню закривається клавішею Escape (фокус повертається на кнопку), повторним натисканням, натисканням будь-якого пункту, зміною адреси або переходом Tab за межі меню. Поле натискання кнопки й пунктів не менше 44×44 px.
 
 ### Токени
 
 - Кольори: \`ink\`, \`ink-muted\`, \`accent\`, \`surface\`, \`line\`.
-- Текст: \`text-label\`, \`font-body\`.
-- Радіуси: \`rounded-control\` (пункти, кнопка), \`rounded-card\` (відкрите меню).
+- Текст: \`text-label\`, \`text-title\`, \`font-heading\`, \`font-body\`.
+- Радіуси: \`rounded-control\`, \`rounded-card\` (відкрите меню).
 - Відступи: кроки 2, 3, 4.
 
 ### Коли використовувати
@@ -32,32 +38,31 @@ const description = `
 
 ### Як брати в код
 
-Компонент притискається до правого краю свого місця: відкрите меню розгортається вліво від кнопки.
-
 \`\`\`tsx
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Navigation } from "@/components/Navigation";
 
-<Navigation />
-
-<Navigation active="cases" />
+<Navigation>
+  <LanguageSwitcher />
+</Navigation>
 \`\`\`
 `;
+
+const at = (pathname: string) => ({ nextjs: { appDirectory: true, navigation: { pathname } } });
 
 const meta = {
   title: 'Components/Navigation',
   component: Navigation,
   tags: ['autodocs'],
   parameters: {
+    ...at('/'),
     docs: { description: { component: description } },
   },
   argTypes: {
-    active: {
-      control: 'select',
-      options: ['none', 'cases', 'about', 'contacts'],
-      mapping: { none: undefined },
-    },
+    children: { control: false },
+    defaultOpen: { control: false },
   },
-  args: { active: 'cases' },
+  args: { children: <LanguageSwitcher /> },
   // Текст під меню показує, що відкрите меню лягає поверх вмісту.
   decorators: [
     (Story) => (
@@ -73,4 +78,15 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {};
+// Кнопка «Меню» видна лише нижче lg, тому історії меню показуємо на вузькому екрані.
+const narrow = { viewport: { value: 'mobile2', isRotated: false } };
+
+export const Home: Story = { name: 'Активний пункт: /' };
+
+export const About: Story = { name: 'Активний пункт: /about', parameters: at('/about') };
+
+export const Contact: Story = { name: 'Активний пункт: /contact', parameters: at('/contact') };
+
+export const MenuClosed: Story = { name: 'Меню закрите', globals: narrow };
+
+export const MenuOpen: Story = { name: 'Меню відкрите', args: { defaultOpen: true }, globals: narrow };

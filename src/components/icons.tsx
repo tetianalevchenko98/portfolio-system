@@ -25,3 +25,19 @@ export function IconChevronDown({ className = "size-3 shrink-0" }: IconProps) {
     </svg>
   );
 }
+
+export function IconMenu({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg {...stroke} viewBox="0 0 16 16" className={className}>
+      <path d="M2.5 4H13.5M2.5 8H13.5M2.5 12H13.5" />
+    </svg>
+  );
+}
+
+export function IconClose({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg {...stroke} viewBox="0 0 16 16" className={className}>
+      <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" />
+    </svg>
+  );
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from "react";
 
 type CommonProps = {
@@ -52,17 +53,19 @@ const variants = {
   },
 };
 
-/** Кнопка дизайн-системи. З `href` рендериться як посилання з тим самим виглядом. */
+/** Кнопка дизайн-системи. З `href` рендериться як посилання з тим самим виглядом: внутрішні адреси (`/...`) через `Link`. */
 export function Button(props: ButtonProps) {
   const hintId = useId();
 
   if (props.href !== undefined) {
     const { variant = "primary", size = "md", icon, fullWidth = false, children, ...anchorProps } = props;
+    // Як у TextLink: якорі, пошта й зовнішні сайти — звичайний <a>.
+    const Component = anchorProps.href.startsWith("/") ? Link : "a";
     return (
-      <a {...anchorProps} className={`${base} ${sizes[size]} ${variants[variant].enabled} ${fullWidth ? "w-full" : ""}`}>
+      <Component {...anchorProps} className={`${base} ${sizes[size]} ${variants[variant].enabled} ${fullWidth ? "w-full" : ""}`}>
         {children}
         {icon}
-      </a>
+      </Component>
     );
   }
 
