@@ -12,6 +12,9 @@ const profiles = [
   { label: "Telegram", href: "https://t.me/tetiana_levchenko1" },
 ];
 
+// Поле натискання посилання: не менше 24px заввишки. TextLink не приймає className.
+const hitArea = "*:inline-block *:py-2";
+
 export function ContactChannels() {
   const [copied, setCopied] = useState(false);
 
@@ -34,7 +37,9 @@ export function ContactChannels() {
   return (
     // До lg канали один під одним, далі в рядок.
     <section id="contact-channels" className="flex flex-col items-start gap-4 lg:flex-row lg:flex-wrap lg:items-center lg:gap-8">
-      <TextLink href={`mailto:${email}`}>{email}</TextLink>
+      <div className={hitArea}>
+        <TextLink href={`mailto:${email}`}>{email}</TextLink>
+      </div>
       {/* До lg кнопка на всю ширину. */}
       <div className="flex flex-col self-stretch lg:self-auto">
         <Button variant="secondary" fullWidth onClick={copyEmail}>
@@ -45,9 +50,9 @@ export function ContactChannels() {
       <p role="status" className="sr-only">
         {copied ? "Скопійовано" : ""}
       </p>
-      <ul className="flex flex-col items-start gap-4 lg:flex-row lg:gap-6">
+      <ul className="flex flex-col items-start gap-2 lg:flex-row lg:gap-6">
         {profiles.map((profile) => (
-          <li key={profile.label}>
+          <li key={profile.label} className={hitArea}>
             <TextLink href={profile.href} target="_blank" rel="noopener noreferrer">
               {profile.label}
             </TextLink>

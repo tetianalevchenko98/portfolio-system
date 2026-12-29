@@ -25,10 +25,12 @@ async function submit(previous: ContactState, formData: FormData): Promise<Conta
 type ContactFormProps = {
   /** Заголовок ліворуч від форми: свій на кожній сторінці. */
   title: string;
+  /** Чи показувати біля форми рядок про час відповіді. На `/contact` він уже є під заголовком сторінки. */
+  showReplyTime?: boolean;
 };
 
 /** Форма заявки із заголовком. Секцію з id дає сторінка. */
-export function ContactForm({ title }: ContactFormProps) {
+export function ContactForm({ title, showReplyTime = true }: ContactFormProps) {
   // Next тримає попередню сторінку прихованою в DOM, тому id полів мають бути унікальними.
   const idPrefix = useId();
   const [state, formAction, pending] = useActionState(submit, { status: "idle" });
@@ -69,7 +71,7 @@ export function ContactForm({ title }: ContactFormProps) {
       <div className="flex flex-col gap-4 lg:col-span-5">
         <h2 className="font-heading text-heading">{title}</h2>
         {/* Від lg рядок стоїть під заголовком, нижче lg біля кнопки. */}
-        {!sent && <p className="hidden text-body text-ink-muted lg:block">{replyTime}</p>}
+        {showReplyTime && !sent && <p className="hidden text-body text-ink-muted lg:block">{replyTime}</p>}
       </div>
 
       <div className="flex flex-col lg:col-span-6 lg:col-start-7">
@@ -88,7 +90,7 @@ export function ContactForm({ title }: ContactFormProps) {
               {fields.map(
                 (field) =>
                   errors[field] && (
-                    <li key={field}>
+                    <li key={field} className="*:inline-block *:py-2">
                       <TextLink href={`#${idPrefix}-${field}`}>{errors[field]}</TextLink>
                     </li>
                   ),
@@ -122,7 +124,7 @@ export function ContactForm({ title }: ContactFormProps) {
                   {pending ? "Надсилаю…" : "Запросити на співбесіду"}
                 </Button>
               </div>
-              <p className="text-body text-ink-muted lg:hidden">{replyTime}</p>
+              {showReplyTime && <p className="text-body text-ink-muted lg:hidden">{replyTime}</p>}
             </div>
           </form>
         )}

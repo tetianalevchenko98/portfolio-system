@@ -35,13 +35,16 @@ export function Cases() {
       {/* До lg посилання під заголовком, далі праворуч від нього. */}
       <div className="flex flex-col items-start gap-2 lg:flex-row lg:items-end lg:justify-between lg:gap-4">
         <h2 className="font-heading text-heading">Кейси</h2>
-        <TextLink
-          href="https://www.behance.net/tetianalevchenko"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Усі роботи на Behance →
-        </TextLink>
+        {/* Поле натискання посилання: не менше 24px заввишки. */}
+        <div className="*:inline-block *:py-2">
+          <TextLink
+            href="https://www.behance.net/tetianalevchenko"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Усі роботи на Behance →
+          </TextLink>
+        </div>
       </div>
       <ul className="grid gap-6 lg:grid-cols-3">
         {cases.map((item) => (

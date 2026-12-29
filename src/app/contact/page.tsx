@@ -8,7 +8,7 @@ export default function ContactPage() {
       <ContactIntro />
       <ContactChannels />
       <section id="contact-form">
-        <ContactForm title="Або напишіть тут" />
+        <ContactForm title="Або напишіть тут" showReplyTime={false} />
       </section>
     </main>
   );
