@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { AnchorHTMLAttributes } from "react";
 
 export type TextLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "className" | "style"> & {
@@ -5,11 +6,15 @@ export type TextLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "class
   href: string;
 };
 
-/** Текстове посилання дизайн-системи. */
-export function TextLink({ children, ...props }: TextLinkProps) {
+/** Текстове посилання дизайн-системи. Внутрішні адреси (`/...`) переходять через `Link` з Next.js. */
+export function TextLink({ children, href, ...props }: TextLinkProps) {
+  // Якорі, пошта й зовнішні сайти — звичайний <a>: так фокус переходить у поле за #id.
+  const Component = href.startsWith("/") ? Link : "a";
+
   return (
-    <a
+    <Component
       {...props}
+      href={href}
       className={
         "font-body text-label text-ink underline underline-offset-4 " +
         "hover:text-accent hover:decoration-2 " +
@@ -17,6 +22,6 @@ export function TextLink({ children, ...props }: TextLinkProps) {
       }
     >
       {children}
-    </a>
+    </Component>
   );
 }
