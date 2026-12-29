@@ -10,7 +10,7 @@ export function AboutFacts() {
   return (
     <section id="about-facts" className="flex flex-col gap-6">
       <h2 className="font-heading text-heading">Кілька фактів про мене</h2>
-      <ul className="grid list-disc gap-4 pl-6 text-body marker:text-accent lg:grid-cols-2 lg:gap-x-8">
+      <ul className="grid list-disc gap-4 pl-6 text-body marker:text-accent">
         {facts.map((fact) => (
           <li key={fact}>{fact}</li>
         ))}
