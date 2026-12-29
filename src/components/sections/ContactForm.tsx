@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useActionState, useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { sendApplication, type ContactField, type ContactState } from "@/app/actions";
 import { Button } from "@/components/Button";
 import { FormField } from "@/components/FormField";
@@ -22,7 +22,15 @@ async function submit(previous: ContactState, formData: FormData): Promise<Conta
   }
 }
 
-export function Contacts() {
+type ContactFormProps = {
+  /** Заголовок ліворуч від форми: свій на кожній сторінці. */
+  title: string;
+};
+
+/** Форма заявки із заголовком. Секцію з id дає сторінка. */
+export function ContactForm({ title }: ContactFormProps) {
+  // Next тримає попередню сторінку прихованою в DOM, тому id полів мають бути унікальними.
+  const idPrefix = useId();
   const [state, formAction, pending] = useActionState(submit, { status: "idle" });
   // Керовані поля: React 19 не стирає введене після виклику action.
   const [values, setValues] = useState({ name: "", email: "", message: "" });
@@ -39,7 +47,7 @@ export function Contacts() {
 
   function fieldProps(field: ContactField) {
     return {
-      id: `contact-${field}`,
+      id: `${idPrefix}-${field}`,
       name: field,
       value: values[field],
       onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -57,9 +65,9 @@ export function Contacts() {
 
   return (
     // На md одна колонка обмеженої ширини, від lg сітка 12 колонок: 5, порожня, 6.
-    <section id="contacts" className="flex flex-col gap-6 md:w-3/4 lg:grid lg:w-full lg:grid-cols-12 lg:items-start lg:gap-8">
+    <div className="flex flex-col gap-6 md:w-3/4 lg:grid lg:w-full lg:grid-cols-12 lg:items-start lg:gap-8">
       <div className="flex flex-col gap-4 lg:col-span-5">
-        <h2 className="font-heading text-heading">Шукаєте дизайнерку в команду?</h2>
+        <h2 className="font-heading text-heading">{title}</h2>
         {/* Від lg рядок стоїть під заголовком, нижче lg біля кнопки. */}
         {!sent && <p className="hidden text-body text-ink-muted lg:block">{replyTime}</p>}
       </div>
@@ -70,10 +78,10 @@ export function Contacts() {
             ref={summaryRef}
             tabIndex={-1}
             role="group"
-            aria-labelledby="contact-summary-title"
+            aria-labelledby={`${idPrefix}-summary`}
             className="mb-6 flex flex-col gap-3 rounded-card border border-danger bg-surface p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <h3 id="contact-summary-title" className="text-lead text-danger">
+            <h3 id={`${idPrefix}-summary`} className="text-lead text-danger">
               Перевірте форму
             </h3>
             <ul className="flex flex-col items-start gap-2">
@@ -81,7 +89,7 @@ export function Contacts() {
                 (field) =>
                   errors[field] && (
                     <li key={field}>
-                      <TextLink href={`#contact-${field}`}>{errors[field]}</TextLink>
+                      <TextLink href={`#${idPrefix}-${field}`}>{errors[field]}</TextLink>
                     </li>
                   ),
               )}
@@ -103,8 +111,8 @@ export function Contacts() {
 
             {/* Поле-пастка для ботів: людина його не бачить і не може на нього перейти. */}
             <div className="sr-only" aria-hidden="true">
-              <label htmlFor="contact-check">Не заповнюйте це поле</label>
-              <input id="contact-check" name="form_check" type="text" tabIndex={-1} autoComplete="off" />
+              <label htmlFor={`${idPrefix}-check`}>Не заповнюйте це поле</label>
+              <input id={`${idPrefix}-check`} name="form_check" type="text" tabIndex={-1} autoComplete="off" />
             </div>
 
             <div className="flex flex-col gap-4 md:flex-row md:items-center">
@@ -118,8 +126,7 @@ export function Contacts() {
             </div>
           </form>
         )}
-
       </div>
-    </section>
+    </div>
   );
 }

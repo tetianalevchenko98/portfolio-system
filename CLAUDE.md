@@ -79,7 +79,7 @@
 
 ## Форма заявки
 
-- Секція `src/components/sections/Contacts.tsx` (`id="contacts"`) викликає Server Action `sendApplication` з `src/app/actions.ts`: перевірка полів, пастка для ботів, надсилання листа.
+- Компонент `src/components/sections/ContactForm.tsx` (на головній у секції `id="contacts"`, на `/contact` у `id="contact-form"`) викликає Server Action `sendApplication` з `src/app/actions.ts`: перевірка полів, пастка для ботів, надсилання листа.
 - Лист надсилається через Resend (`resend.emails.send()`), клієнт створюється всередині серверної функції.
 - Ключ — у змінній `RESEND_API_KEY`: локально в `.env.local`, на сайті в налаштуваннях Vercel. У код ключ не записуємо.
 - Файли `.env*` не читаємо.
@@ -107,5 +107,6 @@
 - План сайту: [docs/Чернетка плану сайту-портфоліо.html](docs/Чернетка%20плану%20сайту-портфоліо.html)
 - Опис головної сторінки (секції, тексти, поведінка на 375–1440): [docs/homepage.md](docs/homepage.md)
 - Спільне для всіх сторінок (навігація і футер): [docs/layout.md](docs/layout.md).
+- Опис сторінки «Контакти» (`/contact`): [docs/contact.md](docs/contact.md).
 - Опис сторінки «Про мене» (`/about`): [docs/about.md](docs/about.md). Має перевагу над планом сайту.
 - Storybook: https://portfolio-system-psi-three.vercel.app/storybook/, локально http://localhost:6006 (`npm run storybook`).

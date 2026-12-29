@@ -7,8 +7,7 @@ export function AboutCta() {
       <p className="text-lead">Напишіть мені про вакансію — відповім упродовж доби в робочі дні.</p>
       {/* До md кнопка на всю ширину, далі обгортка стискається до ширини тексту. */}
       <div className="mt-2 flex flex-col md:self-start">
-        {/* Коли з'явиться сторінка «Контакти», кнопка вестиме на /contact. */}
-        <Button size="lg" href="/#contacts" fullWidth>
+        <Button size="lg" href="/contact" fullWidth>
           Написати мені
         </Button>
       </div>

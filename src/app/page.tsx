@@ -1,6 +1,6 @@
 import { About } from "@/components/sections/About";
 import { Cases } from "@/components/sections/Cases";
-import { Contacts } from "@/components/sections/Contacts";
+import { ContactForm } from "@/components/sections/ContactForm";
 import { Hero } from "@/components/sections/Hero";
 import { Process } from "@/components/sections/Process";
 
@@ -11,7 +11,9 @@ export default function Home() {
       <Cases />
       <Process />
       <About />
-      <Contacts />
+      <section id="contacts">
+        <ContactForm title="Шукаєте дизайнерку в команду?" />
+      </section>
     </main>
   );
 }
