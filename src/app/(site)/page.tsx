@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import { About } from "@/components/sections/About";
 import { Cases } from "@/components/sections/Cases";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Hero } from "@/components/sections/Hero";
 import { Process } from "@/components/sections/Process";
 import { TextLink } from "@/components/TextLink";
+
+export const metadata: Metadata = {
+  title: "Тетяна Левченко — UI/UX-дизайнерка",
+  description:
+    "UI/UX-дизайнерка з Кракова. Проєктую вебсайти, лендинги та мобільні застосунки, якими легко користуватися.",
+};
 
 export default function Home() {
   return (

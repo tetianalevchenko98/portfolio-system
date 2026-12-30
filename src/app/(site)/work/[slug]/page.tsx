@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CaseContent } from "@/components/sections/CaseContent";
 import { WorkList } from "@/components/sections/WorkList";
+import { defaultOgImage } from "@/lib/seo";
 import { getPublishedWork, getWorkCase, workLabel } from "@/lib/work";
 
 // Сторінка чекає на params до показу, а не стрімить вміст у «скелет»: опубліковані кейси й так готові зі збірки.
@@ -26,9 +27,10 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
     openGraph: {
       title: item.title,
       description: item.description,
+      // Власний openGraph повністю замінює той, що в layout, тому спільну картинку задаємо тут ще раз.
       images: item.ogImage
         ? [{ url: item.ogImage.src, width: item.ogImage.width, height: item.ogImage.height }]
-        : undefined,
+        : [defaultOgImage],
     },
   };
 }

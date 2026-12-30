@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import { AboutCta } from "@/components/sections/AboutCta";
 import { AboutExperience } from "@/components/sections/AboutExperience";
 import { AboutFacts } from "@/components/sections/AboutFacts";
 import { AboutIntro } from "@/components/sections/AboutIntro";
 import { AboutPhoto } from "@/components/sections/AboutPhoto";
+
+export const metadata: Metadata = {
+  title: "Про мене",
+  description:
+    "Хто я, з чим працювала і як підходжу до роботи над інтерфейсами.",
+};
 
 export default function AboutPage() {
   return (

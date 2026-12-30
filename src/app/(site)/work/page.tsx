@@ -4,7 +4,7 @@ import { getPublishedWork } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: "Роботи",
-  description: "Кейси UI/UX-дизайнерки Тетяни Левченко",
+  description: "Кейси з UI/UX-дизайну: мобільні застосунки й вебсайти.",
 };
 
 export default async function WorkPage() {

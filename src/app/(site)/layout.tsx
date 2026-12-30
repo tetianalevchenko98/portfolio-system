@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
+import { defaultOgImage } from "@/lib/seo";
 import { manrope, playfair } from "../fonts";
 import "../globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio-system-psi-three.vercel.app"),
   title: "Портфоліо",
   description: "Сайт-портфоліо UI/UX-дизайнерки",
+  // Без title і description: тоді og:title і og:description беруться з кожної сторінки.
+  openGraph: { images: [defaultOgImage] },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
