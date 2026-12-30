@@ -4,14 +4,16 @@ import Link from "next/link";
 export type WorkCardProps = {
   /** Адреса сторінки роботи. Уся картка є посиланням на неї. */
   href: string;
-  /** Обкладинка з теки assets, імпортована в код. */
-  cover: StaticImageData;
+  /** Обкладинка: імпортована з assets або `{ src, width, height }` зі справжніми розмірами. Без неї картка без картинки. */
+  cover?: StaticImageData;
   /** Текстовий опис обкладинки. За замовчуванням порожній: картинка декоративна. */
   coverAlt?: string;
   /** Мітка категорії над назвою. Великими літерами її робить стиль. */
   category: string;
   /** Назва роботи. */
   title: string;
+  /** Короткі теми роботи. */
+  tags?: string[];
   /** Короткий опис, одне-два речення. */
   description: string;
   /** `_blank` відкриває роботу в новій вкладці. */
@@ -27,6 +29,7 @@ export function WorkCard({
   coverAlt = "",
   category,
   title,
+  tags = [],
   description,
   target,
   rel = target === "_blank" ? "noopener noreferrer" : undefined,
@@ -38,12 +41,18 @@ export function WorkCard({
       rel={rel}
       className="group flex h-full w-full flex-col overflow-hidden rounded-card border border-line bg-surface font-body hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
-      <Image
-        src={cover}
-        alt={coverAlt}
-        sizes="(min-width: 1024px) 33vw, 100vw"
-        className="aspect-cover w-full bg-canvas object-cover"
-      />
+      {cover && (
+        // Рамка однакова в усіх карток, картинка вписується в неї цілком, без обрізання.
+        <span className="relative block aspect-cover w-full bg-canvas">
+          <Image
+            src={cover}
+            alt={coverAlt}
+            fill
+            sizes="(min-width: 1024px) 33vw, 100vw"
+            className="object-contain"
+          />
+        </span>
+      )}
       <span className="flex flex-col gap-2 p-6">
         <span className="text-caption uppercase text-ink-muted">{category}</span>
         <span className="flex items-center justify-between gap-4">
@@ -63,6 +72,15 @@ export function WorkCard({
             <path d="M4 12h16M14 6l6 6-6 6" />
           </svg>
         </span>
+        {tags.length > 0 && (
+          <span className="flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <span key={tag} className="rounded-control border border-line px-3 py-2 text-caption uppercase text-ink-muted">
+                {tag}
+              </span>
+            ))}
+          </span>
+        )}
         <span className="text-body text-ink-muted">
           {description}
         </span>

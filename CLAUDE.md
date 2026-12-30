@@ -78,12 +78,12 @@
 | `Button` — дії та помітні переходи | `variant`: `primary` (типово), `secondary`; `size`: `md` (типово), `lg`; `icon` (напр. `<IconDownload />`); з `href` стає посиланням (`/...` через `Link`, решта `<a>`) | default, hover, focus; `disabled` + `disabledHint` (лише без `href`), `fullWidth` |
 | `TextLink` — другорядне посилання | `href` обовʼязковий | default, hover, focus |
 | `FormField` — поле форми | `label` обовʼязковий; `multiline` (багаторядкове, для повідомлення; `rows`, типово 5); `error` + `errorText` (префікс «Помилка:» для скринрідерів додається сам); `hint` (підказка під полем, поки немає помилки); `id` (для посилань зі зведення помилок); `autoComplete` | default, hover, focus, disabled, помилка (у вимкненому не показується) |
-| `WorkCard` — картка-посилання на роботу | `href`, `cover`, `category`, `title`, `description` обовʼязкові; `coverAlt`; `target="_blank"` (`rel` додається сам) | default, hover, focus |
+| `WorkCard` — картка-посилання на роботу | `href`, `category`, `title`, `description` обовʼязкові; `cover` (вписується без обрізання), `coverAlt`, `tags`; `target="_blank"` (`rel` додається сам) | default, hover, focus |
 | `Navigation` — ім'я, головне меню й «Написати» | `children` (перемикач мови); `defaultOpen` (лише для Storybook); активний пункт визначає сам через `usePathname` | default, hover, focus, активний (`aria-current="page"`); нижче `lg` — кнопка-іконка «Меню» (disclosure), «Написати» всередині меню |
 | `LanguageSwitcher` — мова UA / PL / EN | `defaultOpen` (лише для Storybook) | default, hover, focus, відкритий; PL і EN вимкнені («Переклад незабаром») |
 
 - `Navigation` і `LanguageSwitcher` — по одному на сторінку, у шапці: `<Navigation><LanguageSwitcher /></Navigation>`; перемикач стоїть після кнопки «Написати», а нижче `lg` — перед кнопкою «Меню».
-- Меню веде: ім'я → `/`, «Кейси» → `/#cases` (секція головної з `id="cases"`), «Про мене» → `/about`, «Контакти» → `/contact`; «Написати» → Telegram у новій вкладці.
+- Меню веде: ім'я → `/`, «Роботи» → `/work` (активний і на сторінках кейсів), «Про мене» → `/about`, «Контакти» → `/contact`; «Написати» → Telegram у новій вкладці.
 - `WorkCard` має `h3`, тому стоїть під `h2`; інших посилань і кнопок усередину не клади.
 - Для нової вкладки: `target="_blank"` і `rel="noopener noreferrer"`.
 
@@ -118,5 +118,6 @@
 - Опис головної сторінки (секції, тексти, поведінка на 375–1440): [docs/homepage.md](docs/homepage.md)
 - Спільне для всіх сторінок (навігація і футер): [docs/layout.md](docs/layout.md).
 - Опис сторінки «Контакти» (`/contact`): [docs/contact.md](docs/contact.md).
+- Опис сторінок «Роботи» (`/work`) і кейсу (`/work/[slug]`): [docs/work.md](docs/work.md).
 - Опис сторінки «Про мене» (`/about`): [docs/about.md](docs/about.md). Має перевагу над планом сайту.
 - Storybook: https://portfolio-system-psi-three.vercel.app/storybook/, локально http://localhost:6006 (`npm run storybook`).

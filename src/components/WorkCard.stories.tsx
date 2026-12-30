@@ -5,16 +5,17 @@ import coverSokrates from '@/assets/cover-sokrates.png';
 import { WorkCard } from './WorkCard';
 
 const description = `
-Картка роботи в списку кейсів: обкладинка, мітка категорії, назва, короткий опис і стрілка. Уся картка є посиланням на сторінку роботи.
+Картка роботи в списку кейсів: обкладинка, мітка, назва, теги, короткий опис і стрілка. Уся картка є посиланням на сторінку роботи.
 
 ### Параметри
 
 - \`href\`: адреса сторінки роботи, обовʼязковий.
 - \`target\`: \`_blank\` відкриває роботу в новій вкладці, за замовчуванням не задано.
 - \`rel\`: для \`_blank\` сам стає \`noopener noreferrer\`, вказувати не треба.
-- \`cover\`: імпортована картинка з \`src/assets\`, пропорція \`aspect-cover\`, обовʼязковий.
+- \`cover\`: імпортована картинка або \`{ src, width, height }\` зі справжніми розмірами. Вписується в рамку \`aspect-cover\` цілком, без обрізання. Без неї картка без картинки.
 - \`coverAlt\`: опис обкладинки, за замовчуванням порожній (картинка декоративна).
-- \`category\`: мітка категорії, обовʼязковий.
+- \`category\`: мітка над назвою (категорія або «роль · рік»), обовʼязковий.
+- \`tags\`: список коротких тем, необовʼязковий.
 - \`title\`: назва роботи, обовʼязковий.
 - \`description\`: одне-два речення, обовʼязковий.
 
@@ -32,8 +33,8 @@ const description = `
 
 - Кольори: \`surface\`, \`line\`, \`accent\`, \`ink\`, \`ink-muted\`, \`canvas\` (підкладка обкладинки, поки картинка вантажиться).
 - Текст: \`text-caption\`, \`text-title\` (\`font-heading\`), \`text-body\` (\`font-body\`).
-- Радіус: \`rounded-card\`. Пропорція: \`aspect-cover\`.
-- Відступи: кроки 2, 4, 6.
+- Радіуси: \`rounded-card\`, \`rounded-control\` (теги). Пропорція: \`aspect-cover\`.
+- Відступи: кроки 2, 3, 4, 6.
 
 ### Коли використовувати
 
@@ -50,7 +51,7 @@ import { WorkCard } from "@/components/WorkCard";
 import cover from "@/assets/cover-sokrates.png";
 
 <WorkCard
-  href="/cases/sokrates"
+  href="/work/sokrates"
   cover={cover}
   category="Мобільний застосунок"
   title="Sokrates"
@@ -87,6 +88,7 @@ const meta = {
     coverAlt: { control: 'text' },
     category: { control: 'text' },
     title: { control: 'text' },
+    tags: { control: 'object' },
     description: { control: 'text' },
     href: { control: 'text' },
     target: {
@@ -102,6 +104,7 @@ const meta = {
     coverAlt: '',
     category: 'Мобільний застосунок',
     title: 'Sokrates',
+    tags: ['Mobile', 'EdTech'],
     description:
       'Застосунок для підготовки польських випускників до матури: дослідження, user flow, wireframes і UI.',
   },

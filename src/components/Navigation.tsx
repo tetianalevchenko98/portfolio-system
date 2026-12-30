@@ -7,7 +7,7 @@ import { Button } from "./Button";
 import { IconClose, IconMenu } from "./icons";
 
 const items = [
-  { href: "/#cases", label: "Кейси" },
+  { href: "/work", label: "Роботи" },
   { href: "/about", label: "Про мене" },
   { href: "/contact", label: "Контакти" },
 ];
@@ -107,12 +107,14 @@ export function Navigation({ children, defaultOpen = false }: NavigationProps) {
           className={`${open ? "flex" : "hidden"} gap-2 max-lg:absolute max-lg:top-full max-lg:right-0 max-lg:z-10 max-lg:mt-2 max-lg:w-max max-lg:flex-col max-lg:rounded-card max-lg:border max-lg:border-line max-lg:bg-surface max-lg:p-3 lg:flex`}
         >
           {items.map((item) => {
-            const current = item.href === pathname;
+            // Сторінка кейсу лежить у розділі «Роботи», тому пункт активний і на ній.
+            const current =
+              item.href === pathname ? "page" : pathname.startsWith(`${item.href}/`) ? "true" : undefined;
             return (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  aria-current={current ? "page" : undefined}
+                  aria-current={current}
                   onClick={() => setOpen(false)}
                   className={`${link} ${current ? "text-accent underline" : "text-ink"}`}
                 >

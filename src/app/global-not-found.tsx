@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { TextLink } from "@/components/TextLink";
+import { NotFoundMessage } from "@/components/sections/NotFoundMessage";
 import SiteLayout from "./(site)/layout";
 
 export const metadata: Metadata = {
@@ -10,12 +10,7 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   return (
     <SiteLayout params={Promise.resolve({})}>
-      <main className="flex flex-col gap-4">
-        <h1 className="font-heading text-heading lg:text-display">Сторінку не знайдено</h1>
-        <p>
-          <TextLink href="/">На головну</TextLink>
-        </p>
-      </main>
+      <NotFoundMessage />
     </SiteLayout>
   );
 }

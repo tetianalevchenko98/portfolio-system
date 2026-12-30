@@ -3,21 +3,21 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 import { Navigation } from './Navigation';
 
 const description = `
-Головна навігація сайту з шапки: імʼя-посилання (\`/\`), «Кейси» (\`/#cases\`), «Про мене» (\`/about\`), «Контакти» (\`/contact\`) і кнопка «Написати», що відкриває Telegram у новій вкладці. Внутрішні переходи йдуть через \`Link\`.
+Головна навігація сайту з шапки: імʼя-посилання (\`/\`), «Роботи» (\`/work\`), «Про мене» (\`/about\`), «Контакти» (\`/contact\`) і кнопка «Написати», що відкриває Telegram у новій вкладці. Внутрішні переходи йдуть через \`Link\`.
 
 ### Параметри
 
 - \`children\`: перемикач мови. Стоїть після кнопки «Написати», а нижче \`lg\` перед кнопкою «Меню».
 - \`defaultOpen\`: меню відкрите при першому показі. Лише для Storybook.
 
-Активний пункт компонент визначає сам за адресою сторінки (\`usePathname\`): на \`/\` це імʼя, на \`/about\` «Про мене», на \`/contact\` «Контакти». На головній повинна бути секція з \`id="cases"\`.
+Активний пункт компонент визначає сам за адресою сторінки (\`usePathname\`): на \`/\` це імʼя, на \`/work\` і сторінках кейсів «Роботи», на \`/about\` «Про мене», на \`/contact\` «Контакти».
 
 ### Варіанти і стани
 
 - **default**: текст \`ink\`, без підкреслення.
 - **hover**: текст \`accent\` і підкреслення (імʼя: лише \`accent\`).
 - **focus**: контур \`accent\`, видно лише з клавіатури.
-- **активний**: текст \`accent\`, постійне підкреслення й \`aria-current="page"\`.
+- **активний**: текст \`accent\`, постійне підкреслення й \`aria-current="page"\` (на сторінці кейсу пункт «Роботи» має \`aria-current="true"\`).
 - **disabled**: не потрібен. Пункти є посиланнями, а кнопку «Меню» ніколи не вимикають.
 
 ### Вузький екран (нижче \`lg\`, 1024 px)
@@ -82,6 +82,10 @@ type Story = StoryObj<typeof meta>;
 const narrow = { viewport: { value: 'mobile2', isRotated: false } };
 
 export const Home: Story = { name: 'Активний пункт: /' };
+
+export const Work: Story = { name: 'Активний пункт: /work', parameters: at('/work') };
+
+export const WorkCase: Story = { name: 'Активний пункт: сторінка кейсу', parameters: at('/work/sokrates') };
 
 export const About: Story = { name: 'Активний пункт: /about', parameters: at('/about') };
 
