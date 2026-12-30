@@ -7,7 +7,17 @@
 - Next.js 16 (App Router, `cacheComponents`), React 19, TypeScript.
 - Tailwind CSS 4: токени в `@theme` у `src/app/globals.css`, `tailwind.config` немає.
 - Storybook 11 (`@storybook/nextjs-vite`, аддони docs і a11y).
+- CMS Keystatic, поки в локальному режимі (GitHub не підключений).
 - Команди: `npm run dev`, `npm run build`, `npm run lint`, `npm run storybook`.
+
+## Keystatic і кейси
+
+- Адмінка: http://localhost:3000/keystatic (`npm run dev`), інтерфейс і підписи полів — англійською, простою мовою.
+- Конфіг: `keystatic.config.ts` у корені, колекція `work`.
+- Кейси: `src/content/work/<slug>/index.mdoc` (поля у frontmatter, нижче текст кейсу в Markdoc).
+- Картинки кейсів: `public/images/work/<slug>/` (обкладинка, OG і картинки з тексту). Теку з slug Keystatic додає сам, у шляхах конфігу `{slug}` не пиши.
+- «Порядок» не має повторюватися: про повтор попереджає `scripts/check-work-order.mts` на початку `npm run build`, збірка при цьому не зупиняється (сама адмінка повтору не помітить).
+- Маршрути: сайт — `src/app/(site)/`, адмінка — `src/app/(keystatic)/`, API — `src/app/api/keystatic/`. Кореневих layout два, тому 404 для невідомих адрес — `src/app/global-not-found.tsx`.
 
 ## Робота з Git
 
@@ -93,12 +103,12 @@
 - Довільні значення в квадратних дужках (`p-[13px]`, `h-[150px]`, `text-[#...]`) заборонені.
 - Нових кольорів не додавай.
 - Готові компоненти використовуй замість нових.
-- Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
+- Шапка і футер — лише в `src/app/(site)/layout.tsx`, сторінки їх не повторюють.
 - Ширини курсу в класах Tailwind: 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовуй.
 - Секції сторінок лежать у `src/components/sections/`. Це не компоненти системи, історій у Storybook вони не потребують.
 - Кожен інтерактивний елемент має стани default, hover, focus, disabled, а поле форми ще й помилку. Виняток: disabled не потрібен посиланням (недоступне посилання не показують) і кнопкам-перемикачам, бо їх ніколи не вимикають: «Меню» в `Navigation`, кнопка мови в `LanguageSwitcher`.
 - Вимкнена кнопка — через `aria-disabled` (не `disabled`), з поясненням, звʼязаним через `aria-describedby`.
-- Картинки лежать в `src/assets/` і імпортуються: `import cover from "@/assets/cover-sokrates.png"`.
+- Картинки інтерфейсу лежать в `src/assets/` (картинки кейсів з Keystatic — у `public/images/work/`) і імпортуються: `import cover from "@/assets/cover-sokrates.png"`.
 - Іконки — вбудовані SVG з `fill`/`stroke="currentColor"` у `src/components/icons.tsx`, не маски й не файли.
 - Після змін у компоненті онови його історію й документацію в Storybook. Після змін у `@theme` — сторінку `src/foundations/Tokens.mdx`.
 

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
-import { manrope, playfair } from "./fonts";
-import "./globals.css";
+import { manrope, playfair } from "../fonts";
+import "../globals.css";
 
 export const metadata: Metadata = {
   title: "Портфоліо",
