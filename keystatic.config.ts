@@ -3,8 +3,15 @@ import { collection, config, fields } from "@keystatic/core";
 // Картинки кейсів. Keystatic сам додає теку з slug кейсу.
 const images = { directory: "public/images/work", publicPath: "/images/work/" };
 
+// На живому сайті кейси зберігаються в GitHub (одразу в main), локально — у файли на диску.
+// GitHub-режим локально: NEXT_PUBLIC_KEYSTATIC_GITHUB=1 npm run dev.
+const useGitHub =
+  process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
+
 export default config({
-  storage: { kind: "local" },
+  storage: useGitHub
+    ? { kind: "github", repo: "tetianalevchenko98/portfolio-system" }
+    : { kind: "local" },
   locale: "en-US",
   collections: {
     work: collection({

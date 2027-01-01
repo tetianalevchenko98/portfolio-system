@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Дозволяє відкривати dev-сервер за адресою 127.0.0.1: на неї Keystatic повертає після входу через GitHub.
+  allowedDevOrigins: ["127.0.0.1"],
   // Кейси читаються з диска, тому їхні файли мають бути і на сервері: інакше фонове оновлення сторінки їх не знайде.
   outputFileTracingIncludes: {
     "/**": ["./src/content/work/**/*", "./public/images/work/**/*"],

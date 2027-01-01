@@ -7,7 +7,7 @@
 - Next.js 16 (App Router, `cacheComponents`), React 19, TypeScript.
 - Tailwind CSS 4: токени в `@theme` у `src/app/globals.css`, `tailwind.config` немає.
 - Storybook 11 (`@storybook/nextjs-vite`, аддони docs і a11y).
-- CMS Keystatic, поки в локальному режимі (GitHub не підключений).
+- CMS Keystatic: на живому сайті GitHub-режим (репозиторій `tetianalevchenko98/portfolio-system`, збереження в `main`), локально — файли на диску; GitHub-режим локально: `NEXT_PUBLIC_KEYSTATIC_GITHUB=1 npm run dev`.
 - Команди: `npm run dev`, `npm run build`, `npm run lint`, `npm run storybook`.
 
 ## Keystatic і кейси
