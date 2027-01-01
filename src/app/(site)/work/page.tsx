@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Motion } from "@/components/motion/Motion";
+import { Words } from "@/components/motion/Words";
 import { WorkList } from "@/components/sections/WorkList";
 import { getWork } from "@/lib/work";
 
@@ -12,16 +14,20 @@ export default async function WorkPage() {
 
   return (
     <main className="flex flex-col gap-6">
-      <h1 className="font-heading text-heading lg:text-display">Роботи</h1>
-      {work.length > 0 ? (
-        <>
-          {/* Заголовок лише для скринрідерів: картки мають h3. */}
-          <h2 className="sr-only">Усі кейси</h2>
-          <WorkList items={work} />
-        </>
-      ) : (
-        <p className="text-lead text-ink-muted">Кейси скоро зʼявляться.</p>
-      )}
+      <Motion>
+        <h1 data-hero="title" className="font-heading text-heading lg:text-display">
+          <Words text="Роботи" />
+        </h1>
+        {work.length > 0 ? (
+          <>
+            {/* Заголовок лише для скринрідерів: картки мають h3. */}
+            <h2 className="sr-only">Усі кейси</h2>
+            <WorkList items={work} />
+          </>
+        ) : (
+          <p data-reveal className="text-lead text-ink-muted">Кейси скоро зʼявляться.</p>
+        )}
+      </Motion>
     </main>
   );
 }

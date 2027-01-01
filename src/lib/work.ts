@@ -100,6 +100,7 @@ const markdocNodes = {
       return new Markdoc.Tag("List", { ordered: node.attributes.ordered }, node.transformChildren(config));
     },
   },
+  item: { ...nodes.item, render: "Item" },
   blockquote: { ...nodes.blockquote, render: "Quote" },
   hr: { ...nodes.hr, render: "Divider" },
   fence: { ...nodes.fence, render: "Pre" },

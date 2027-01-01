@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { Motion } from "@/components/motion/Motion";
+import { Words } from "@/components/motion/Words";
 import { CaseContent } from "@/components/sections/CaseContent";
 import { WorkList } from "@/components/sections/WorkList";
 import { defaultOgImage } from "@/lib/seo";
@@ -51,41 +53,49 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
 
   return (
     <main className="flex flex-col gap-8 lg:gap-section">
-      {/* Від lg кейс стоїть у середніх 8 колонках із 12. */}
-      <div className="lg:grid lg:grid-cols-12 lg:gap-8">
-        <article className="flex flex-col gap-6 lg:col-span-8 lg:col-start-3">
-          <header className="flex flex-col gap-4">
-            <p className="text-caption uppercase text-accent">{workLabel(item)}</p>
-            <h1 className="font-heading text-heading wrap-break-word lg:text-display">{item.title}</h1>
-            <p className="text-lead text-ink-muted">{item.description}</p>
-            {item.tags.length > 0 && (
-              <ul aria-label="Теги" className="flex flex-wrap gap-2">
-                {item.tags.map((tag) => (
-                  <li key={tag} className="rounded-control border border-line px-3 py-2 text-caption uppercase text-ink-muted">
-                    {tag}
-                  </li>
-                ))}
-              </ul>
+      <Motion>
+        {/* Від lg кейс стоїть у середніх 8 колонках із 12. */}
+        <div className="lg:grid lg:grid-cols-12 lg:gap-8">
+          <article className="flex flex-col gap-6 lg:col-span-8 lg:col-start-3">
+            <header className="flex flex-col gap-4">
+              <p data-hero="label" className="text-caption uppercase text-accent">{workLabel(item)}</p>
+              <h1 data-hero="title" className="font-heading text-heading wrap-break-word lg:text-display">
+                <Words text={item.title} />
+              </h1>
+              <p data-hero="text" className="text-lead text-ink-muted">{item.description}</p>
+              {item.tags.length > 0 && (
+                <ul data-hero="buttons" aria-label="Теги" className="flex flex-wrap gap-2">
+                  {item.tags.map((tag) => (
+                    <li key={tag} className="rounded-control border border-line px-3 py-2 text-caption uppercase text-ink-muted">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </header>
+            {item.cover && (
+              <Image
+                src={item.cover}
+                alt={item.coverAlt}
+                sizes="(min-width: 1280px) 843px, (min-width: 1024px) 66vw, 100vw"
+                preload
+                data-hero="photo"
+                data-parallax
+                className="h-auto w-full"
+              />
             )}
-          </header>
-          {item.cover && (
-            <Image
-              src={item.cover}
-              alt={item.coverAlt}
-              sizes="(min-width: 1280px) 843px, (min-width: 1024px) 66vw, 100vw"
-              preload
-              className="h-auto w-full"
-            />
-          )}
-          <CaseContent content={item.content} />
-        </article>
-      </div>
-      {others.length > 0 && (
-        <section id="other-work" className="flex flex-col gap-6">
-          <h2 className="font-heading text-heading">Інші роботи</h2>
-          <WorkList items={others} />
-        </section>
-      )}
+            <CaseContent content={item.content} />
+          </article>
+        </div>
+        {others.length > 0 && (
+          <section id="other-work" className="flex flex-col gap-6">
+            <h2 data-reveal="words" className="font-heading text-heading">
+              <Words text="Інші роботи" />
+            </h2>
+            <WorkList items={others} />
+          </section>
+        )}
+      </Motion>
     </main>
   );
 }

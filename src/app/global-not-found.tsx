@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Motion } from "@/components/motion/Motion";
 import { NotFoundMessage } from "@/components/sections/NotFoundMessage";
 import SiteLayout from "./(site)/layout";
 
@@ -10,7 +11,9 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   return (
     <SiteLayout params={Promise.resolve({})}>
-      <NotFoundMessage />
+      <Motion>
+        <NotFoundMessage />
+      </Motion>
     </SiteLayout>
   );
 }

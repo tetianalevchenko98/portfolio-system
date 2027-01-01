@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { sendApplication, type ContactField, type ContactState } from "@/app/actions";
+import { Words } from "@/components/motion/Words";
 import { Button } from "@/components/Button";
 import { FormField } from "@/components/FormField";
 import { TextLink } from "@/components/TextLink";
@@ -69,9 +70,11 @@ export function ContactForm({ title, showReplyTime = true }: ContactFormProps) {
     // На md одна колонка обмеженої ширини, від lg сітка 12 колонок: 5, порожня, 6.
     <div className="flex flex-col gap-6 md:w-3/4 lg:grid lg:w-full lg:grid-cols-12 lg:items-start lg:gap-8">
       <div className="flex flex-col gap-4 lg:col-span-5">
-        <h2 className="font-heading text-heading">{title}</h2>
+        <h2 data-reveal="words" className="font-heading text-heading">
+          <Words text={title} />
+        </h2>
         {/* Від lg рядок стоїть під заголовком, нижче lg біля кнопки. */}
-        {showReplyTime && !sent && <p className="hidden text-body text-ink-muted lg:block">{replyTime}</p>}
+        {showReplyTime && !sent && <p data-reveal className="hidden text-body text-ink-muted lg:block">{replyTime}</p>}
       </div>
 
       <div className="flex flex-col lg:col-span-6 lg:col-start-7">
@@ -106,13 +109,13 @@ export function ContactForm({ title, showReplyTime = true }: ContactFormProps) {
         </div>
 
         {!sent && (
-          <form noValidate action={formAction} onSubmit={preventResubmit} className="flex flex-col gap-6">
+          <form data-reveal-children noValidate action={formAction} onSubmit={preventResubmit} className="flex flex-col gap-6">
             <FormField label="Ваше ім'я" autoComplete="name" {...fieldProps("name")} />
             <FormField label="Ваша пошта" type="email" autoComplete="email" {...fieldProps("email")} />
             <FormField label="Повідомлення" multiline hint="До 1000 символів" {...fieldProps("message")} />
 
             {/* Поле-пастка для ботів: людина його не бачить і не може на нього перейти. */}
-            <div className="sr-only" aria-hidden="true">
+            <div data-own className="sr-only" aria-hidden="true">
               <label htmlFor={`${idPrefix}-check`}>Не заповнюйте це поле</label>
               <input id={`${idPrefix}-check`} name="form_check" type="text" tabIndex={-1} autoComplete="off" />
             </div>

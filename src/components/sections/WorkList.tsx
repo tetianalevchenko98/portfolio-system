@@ -6,7 +6,7 @@ export function WorkList({ items }: { items: WorkSummary[] }) {
   return (
     <ul className="grid gap-6 lg:grid-cols-3">
       {items.map((item) => (
-        <li key={item.slug}>
+        <li key={item.slug} data-reveal="card">
           <WorkCard
             href={`/work/${item.slug}`}
             cover={item.cover ?? undefined}

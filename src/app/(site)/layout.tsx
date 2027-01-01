@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Motion } from "@/components/motion/Motion";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
 import { PreviewBanner } from "@/components/sections/PreviewBanner";
@@ -24,9 +25,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Suspense>
               <PreviewBanner />
             </Suspense>
-            <Header />
+            <Motion>
+              <Header />
+            </Motion>
             {children}
-            <Footer />
+            <Motion>
+              <Footer />
+            </Motion>
           </div>
         </div>
       </body>

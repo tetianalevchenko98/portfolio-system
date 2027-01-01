@@ -36,7 +36,7 @@ export function ContactChannels() {
 
   return (
     // До lg канали один під одним, далі в рядок.
-    <section id="contact-channels" className="flex flex-col items-start gap-4 lg:flex-row lg:flex-wrap lg:items-center lg:gap-8">
+    <section id="contact-channels" data-hero="buttons" className="flex flex-col items-start gap-4 lg:flex-row lg:flex-wrap lg:items-center lg:gap-8">
       <div className={hitArea}>
         <TextLink href={`mailto:${email}`}>{email}</TextLink>
       </div>
