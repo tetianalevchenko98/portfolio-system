@@ -5,6 +5,7 @@ import { AboutExperience } from "@/components/sections/AboutExperience";
 import { AboutFacts } from "@/components/sections/AboutFacts";
 import { AboutIntro } from "@/components/sections/AboutIntro";
 import { AboutPhoto } from "@/components/sections/AboutPhoto";
+import { AboutTools } from "@/components/sections/AboutTools";
 
 export const metadata: Metadata = {
   title: "Про мене",
@@ -21,6 +22,7 @@ export default function AboutPage() {
         <div className="flex flex-col gap-8 lg:col-span-7 lg:gap-section">
           <AboutIntro />
           <AboutExperience />
+          <AboutTools />
           <AboutFacts />
           <AboutCta />
         </div>
