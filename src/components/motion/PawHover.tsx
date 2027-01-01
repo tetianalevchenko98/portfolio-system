@@ -18,10 +18,10 @@ type Side = (typeof sides)[number];
 type Phase = "rest" | "lurk" | "strike" | "grip" | "miss" | "scratch" | "back";
 
 const size = 26; // розмір лапки
-const slow = 1.5; // що більше, то повільніше полює
+const slow = 3; // що більше, то повільніше полює
 const bleed = { x: 16, y: 32 }; // наскільки шар виходить за кнопку, px (-inset-x-4, -inset-y-8)
 const edge = 32; // права лапка не заходить далі цього відступу від краю, px (px-8 кнопки)
-const linger = 0.9; // скільки лапка ще полює після короткого дотику, с
+const linger = 1.8; // скільки лапка ще полює після короткого дотику, с
 
 type Paw = {
   side: Side;
@@ -215,7 +215,7 @@ export function PawHover({ children }: { children: ReactNode }) {
           const t = wait ? gsap.utils.clamp(0, 1, (now - since) / wait) : 1;
           const done = t === 1;
           const gap = Math.hypot(mx - cat.x!, my - cat.y);
-          const fast = 1 - Math.exp(-dt * 26);
+          const fast = 1 - Math.exp(-dt * 13);
           const over = on && overText();
 
           if (calm) {
@@ -224,23 +224,23 @@ export function PawHover({ children }: { children: ReactNode }) {
             if (phase !== "rest") next("rest", 0);
           } else if (over && (phase === "strike" || phase === "grip" || phase === "miss")) {
             // Курсор заліз на текст: лапка за ним не тягнеться.
-            next("scratch", 600);
+            next("scratch", 1200);
           } else if (phase === "rest" && done) {
             jumpTo(pick());
             next("lurk", (230 + Math.random() * 160) * slow);
           } else if (phase === "lurk") {
             // Причаїлась: видно лише пальчики, тремтить.
             cat.slide += (along(cat) - cat.slide) * fast;
-            const q = place(cat, s * 0.22 + Math.sin(now / 24) * s * 0.04 * t);
+            const q = place(cat, s * 0.22 + Math.sin(now / 48) * s * 0.04 * t);
             cat.x! += (q[0] - cat.x!) * fast;
             cat.y += (q[1] - cat.y) * fast;
-            const turn = now - since > 80 && t < 0.8 ? pick(true) : cat;
+            const turn = now - since > 160 && t < 0.8 ? pick(true) : cat;
             if (turn !== cat) {
               // Курсор повернув: перебігає на інший бік.
               jumpTo(turn);
               next("lurk", 200 * slow);
             } else if (done && over) {
-              next("scratch", 600);
+              next("scratch", 1200);
             } else if (done) {
               // Цілиться туди, де курсор зараз буде.
               const root = place(cat, s * 2.4);
@@ -248,15 +248,15 @@ export function PawHover({ children }: { children: ReactNode }) {
               const ay = my + gsap.utils.clamp(-18, 18, vy * 0.07);
               const d = Math.hypot(ax - root[0], ay - root[1]) || 1;
               goal = [ax - ((ax - root[0]) / d) * s * 0.25, ay - ((ay - root[1]) / d) * s * 0.25];
-              next("strike", 105 * slow + 25);
+              next("strike", 105 * slow + 50);
             }
           } else if (phase === "strike") {
             const e = 1 - Math.pow(1 - t, 3);
             cat.x = from[0] + (goal[0] - from[0]) * e;
             cat.y = from[1] + (goal[1] - from[1]) * e;
             if (done) {
-              if (Math.hypot(mx - cat.x, my - cat.y) < s * 0.8) next("grip", 420);
-              else next("miss", 130);
+              if (Math.hypot(mx - cat.x, my - cat.y) < s * 0.8) next("grip", 840);
+              else next("miss", 260);
             }
           } else if (phase === "grip") {
             // Схопила й тягне до себе.
@@ -303,7 +303,7 @@ export function PawHover({ children }: { children: ReactNode }) {
               // Решта лапок ховається; нижня може визирати.
               const out = paw.side === "bottom" && (hint || (calm && on));
               const q = place(paw, out ? s * 0.15 : s);
-              const k = calm ? 1 : 1 - Math.exp(-dt * 16);
+              const k = calm ? 1 : 1 - Math.exp(-dt * 8);
               paw.x! += (q[0] - paw.x!) * k;
               paw.y += (q[1] - paw.y) * k;
               if (Math.hypot(q[0] - paw.x!, q[1] - paw.y) > 0.2) busy = true;
