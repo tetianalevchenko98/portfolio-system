@@ -97,6 +97,7 @@
 - Поважай `prefers-reduced-motion` (`gsap.matchMedia()`): з увімкненим зменшенням руху контент видно одразу, без анімації.
 - Рух сторінок робить одна обгортка `src/components/motion/Motion.tsx`: серверна розмітка лише ставить атрибути `data-hero` (перший екран), `data-reveal` / `data-reveal-children` (поява при скролі), `data-parallax` (фото). Заголовки ділить на слова `Words`. Нові блоки на сторінках позначай тими самими атрибутами. Це не компоненти системи, історій вони не потребують.
 - Next ховає попередню сторінку, а не видаляє її, тому перший екран (`data-hero`) виходить при кожному відкритті, а показаний при скролі елемент отримує `data-revealed` і вдруге не анімується.
+- Перехід між сторінками — crossfade через `<ViewTransition>` з React (`src/components/motion/PageTransition.tsx`, стилі в `globals.css`), без налаштувань у `next.config`. Шапка в перетіканні участі не бере.
 - Анімуй `transform` і `opacity` (`x`, `y`, `scale`, `autoAlpha`), а не розміри й відступи.
 - Скіли GSAP лежать у `.agents/skills/` (посилання в `.claude/skills/`).
 

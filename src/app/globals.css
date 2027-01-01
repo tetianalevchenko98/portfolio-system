@@ -81,3 +81,31 @@
     opacity: 1;
   }
 }
+
+/* Перехід між сторінками (src/components/motion/PageTransition.tsx). */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+}
+
+/* Шапка не бере участі в перетіканні: одразу показується нова, тому не блимає. */
+#header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
