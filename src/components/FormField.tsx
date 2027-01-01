@@ -28,7 +28,9 @@ export type FormFieldProps = CommonProps & (InputProps | TextareaProps);
 const base =
   "w-full border bg-surface px-6 py-3 font-body text-lead text-ink " +
   "placeholder:text-ink-muted " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent " +
+  // outline-accent без focus-visible: контур зʼявляється одразу, перехід лише на межі й фоні.
+  "outline-accent focus-visible:outline-2 focus-visible:outline-offset-2 " +
+  "transition-colors duration-200 motion-reduce:transition-none " +
   "disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-muted";
 
 const shapes = {
@@ -37,7 +39,7 @@ const shapes = {
 };
 
 const borders = {
-  default: "border-ink-muted enabled:hover:border-ink",
+  default: "border-ink-muted enabled:hover:border-ink enabled:active:border-accent",
   error: "border-danger",
 };
 

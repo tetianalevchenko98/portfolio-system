@@ -77,10 +77,10 @@
 
 | Компонент | Варіанти й параметри | Стани |
 | --- | --- | --- |
-| `Button` — дії та помітні переходи | `variant`: `primary` (типово), `secondary`; `size`: `md` (типово), `lg`; `icon` (напр. `<IconDownload />`); з `href` стає посиланням (`/...` через `Link`, решта `<a>`) | default, hover, focus; `disabled` + `disabledHint` (лише без `href`), `fullWidth` |
+| `Button` — дії та помітні переходи | `variant`: `primary` (типово), `secondary`; `size`: `md` (типово), `lg`; `icon` (напр. `<IconDownload />`); з `href` стає посиланням (`/...` через `Link`, решта `<a>`) | default, hover, focus, active; `disabled` + `disabledHint` (лише без `href`), `fullWidth` |
 | `TextLink` — другорядне посилання | `href` обовʼязковий | default, hover, focus |
-| `FormField` — поле форми | `label` обовʼязковий; `multiline` (багаторядкове, для повідомлення; `rows`, типово 5); `error` + `errorText` (префікс «Помилка:» для скринрідерів додається сам); `hint` (підказка під полем, поки немає помилки); `id` (для посилань зі зведення помилок); `autoComplete` | default, hover, focus, disabled, помилка (у вимкненому не показується) |
-| `WorkCard` — картка-посилання на роботу | `href`, `category`, `title`, `description` обовʼязкові; `cover` (вписується без обрізання), `coverAlt`, `tags`; `target="_blank"` (`rel` додається сам) | default, hover, focus |
+| `FormField` — поле форми | `label` обовʼязковий; `multiline` (багаторядкове, для повідомлення; `rows`, типово 5); `error` + `errorText` (префікс «Помилка:» для скринрідерів додається сам); `hint` (підказка під полем, поки немає помилки); `id` (для посилань зі зведення помилок); `autoComplete` | default, hover, focus, active, disabled, помилка (у вимкненому не показується) |
+| `WorkCard` — картка-посилання на роботу | `href`, `category`, `title`, `description` обовʼязкові; `cover` (вписується без обрізання), `coverAlt`, `tags`; `target="_blank"` (`rel` додається сам) | default, hover, focus, active |
 | `Navigation` — ім'я, головне меню й «Написати» | `children` (перемикач мови); `defaultOpen` (лише для Storybook); активний пункт визначає сам через `usePathname` | default, hover, focus, активний (`aria-current="page"`); нижче `lg` — кнопка-іконка «Меню» (disclosure), «Написати» всередині меню |
 | `LanguageSwitcher` — мова UA / PL / EN | `defaultOpen` (лише для Storybook) | default, hover, focus, відкритий; PL і EN вимкнені («Переклад незабаром») |
 
@@ -99,6 +99,8 @@
 - Next ховає попередню сторінку, а не видаляє її, тому перший екран (`data-hero`) виходить при кожному відкритті, а показаний при скролі елемент отримує `data-revealed` і вдруге не анімується.
 - Анімуй `transform` і `opacity` (`x`, `y`, `scale`, `autoAlpha`), а не розміри й відступи.
 - Скіли GSAP лежать у `.agents/skills/` (посилання в `.claude/skills/`).
+
+Переходи станів (кнопки, картки, поля) — лише класами Tailwind, 150–300 мс, без GSAP; контур фокуса зʼявляється одразу.
 
 ## Форма заявки
 

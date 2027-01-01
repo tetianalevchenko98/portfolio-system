@@ -39,7 +39,7 @@ export function WorkCard({
       href={href}
       target={target}
       rel={rel}
-      className="group flex h-full w-full flex-col overflow-hidden rounded-card border border-line bg-surface font-body hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="group flex h-full w-full flex-col overflow-hidden rounded-card border border-line bg-surface font-body outline-accent transition duration-200 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 active:border-accent active:bg-canvas motion-safe:active:scale-99 motion-reduce:transition-none"
     >
       {cover && (
         // Рамка однакова в усіх карток, картинка вписується в неї цілком, без обрізання.
@@ -56,7 +56,7 @@ export function WorkCard({
       <span className="flex flex-col gap-2 p-6">
         <span className="text-caption uppercase text-ink-muted">{category}</span>
         <span className="flex items-center justify-between gap-4">
-          <h3 className="font-heading text-title text-ink group-hover:text-accent">
+          <h3 className="font-heading text-title text-ink transition-colors duration-200 group-hover:text-accent motion-reduce:transition-none">
             {title}
           </h3>
           <svg
@@ -67,7 +67,7 @@ export function WorkCard({
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="size-6 shrink-0 text-accent transition-transform group-hover:translate-x-2 motion-reduce:transition-none"
+            className="size-6 shrink-0 text-accent transition-transform duration-200 group-hover:translate-x-2 motion-reduce:transition-none"
           >
             <path d="M4 12h16M14 6l6 6-6 6" />
           </svg>

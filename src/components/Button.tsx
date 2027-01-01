@@ -35,7 +35,9 @@ export type ButtonProps = ActionProps | LinkProps;
 
 const base =
   "inline-flex items-center justify-center gap-2 rounded-control border font-body text-button " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  // outline-accent без focus-visible: колір контуру не змінюється, тому контур зʼявляється одразу, без переходу.
+  "outline-accent focus-visible:outline-2 focus-visible:outline-offset-2 " +
+  "transition duration-200 motion-reduce:transition-none";
 
 const sizes = {
   md: "px-6 py-2",
@@ -44,11 +46,15 @@ const sizes = {
 
 const variants = {
   primary: {
-    enabled: "cursor-pointer border-accent bg-accent text-surface hover:border-ink hover:bg-ink",
+    enabled:
+      "cursor-pointer border-accent bg-accent text-surface hover:border-ink hover:bg-ink " +
+      "active:border-ink active:bg-ink motion-safe:active:scale-97",
     disabled: "cursor-not-allowed border-line bg-line text-ink-muted",
   },
   secondary: {
-    enabled: "cursor-pointer border-ink-muted text-ink hover:border-accent hover:bg-surface hover:text-accent",
+    enabled:
+      "cursor-pointer border-ink-muted text-ink hover:border-accent hover:bg-surface hover:text-accent " +
+      "active:border-accent active:bg-line active:text-accent motion-safe:active:scale-97",
     disabled: "cursor-not-allowed border-line text-ink-muted",
   },
 };
