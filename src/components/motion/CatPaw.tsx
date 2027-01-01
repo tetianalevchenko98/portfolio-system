@@ -14,11 +14,41 @@ export function CatPawShape() {
   );
 }
 
-/** Котяча лапка. Декоративна, кольори з токенів. */
-export function CatPaw() {
+/*
+ * Нова лапка в стилі ілюстрації столу. Центр долоні в нулі, пальці вгору.
+ * Об'єм дають три шари: контур, тінь (line) і трохи менший світлий шар, зсунутий угору.
+ */
+export const pawToes = [
+  [-36, -24, 18],
+  [-13, -42, 19],
+  [13, -42, 19],
+  [36, -24, 18],
+];
+
+/** Силует: долоня й пальці. Колір і обводку задає батьківська група. */
+export function PawSilhouette() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 40 44" className="block w-8 fill-surface stroke-ink" strokeWidth="2" strokeLinejoin="round">
-      <CatPawShape />
-    </svg>
+    <>
+      <ellipse rx="42" ry="37" />
+      <g data-toes>
+        {pawToes.map(([x, y, r]) => (
+          <circle key={x} cx={x} cy={y} r={r} />
+        ))}
+      </g>
+    </>
+  );
+}
+
+/** Подушечки. */
+export function PawBeans() {
+  return (
+    <>
+      <path d="M0-15C12-15 25 2 23 12C21 22 9 18 0 18C-9 18-21 22-23 12C-25 2-12-15 0-15Z" />
+      <g data-toes>
+        {pawToes.map(([x, y]) => (
+          <ellipse key={x} cx={x} cy={y - 1} rx="8" ry="10" />
+        ))}
+      </g>
+    </>
   );
 }
