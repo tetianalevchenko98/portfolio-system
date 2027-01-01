@@ -9,7 +9,8 @@ import { PawBeans, PawSilhouette } from "./CatPaw";
  * Причаюється, стрибає, хапає курсор або промахується й шкрябає навздогін. Стан самої кнопки лишається на Tailwind.
  * Діє лише у відступах між краєм і текстом та ззовні: текст не закриває ніколи. Коли курсор над текстом,
  * чатує біля найближчого краю й шкрябає по ньому.
- * На тач-екранах з'являється при натисканні. Зі зменшеним рухом не полює, а лише визирає знизу.
+ * На тач-екранах з'являється при натисканні. Зі зменшеним рухом не рухається взагалі:
+ * лише плавно проявляється на місці біля нижнього краю й так само зникає.
  * Шар декоративний: не ловить кліків і ширший за кнопку лише на 16px, тому горизонтального скролу не дає.
  */
 
@@ -77,6 +78,9 @@ export function PawHover({ children }: { children: ReactNode }) {
             return [side, paw];
           }),
         ) as Record<Side, Paw>;
+
+        // Без руху видимість керується лише прозорістю всього шару.
+        if (calm) gsap.set(layer, { autoAlpha: 0 });
 
         let on = false;
         // Підказка: лапка визирає знизу, доки кнопку ще не чіпали. Лише там, де є мишка.
@@ -190,6 +194,22 @@ export function PawHover({ children }: { children: ReactNode }) {
             vy *= 0.85;
           }
 
+          if (calm) {
+            // Лапки стоять: нижня визирає на своєму місці, решта за краєм. Змінюється лише прозорість.
+            for (const paw of Object.values(paws)) {
+              paw.slide = paw.side === "right" ? h / 2 : w - r * 1.3;
+              const d = paw.side === "bottom" ? s * 0.15 : s;
+              [paw.x, paw.y] =
+                paw.side === "right" ? [w + d, paw.slide] : [paw.slide, paw.side === "top" ? -d : h + d];
+              keepOff(paw);
+              const root =
+                paw.side === "right" ? [w + s * 2.4, paw.slide] : [paw.slide, paw.side === "top" ? -s * 2.4 : h + s * 2.4];
+              draw(paw, root, w, h, r);
+            }
+            gsap.to(layer, { autoAlpha: on || hint ? 1 : 0, duration: 0.3, ease: "none", overwrite: "auto" });
+            return sleep();
+          }
+
           const along = (paw: Paw) =>
             paw.side === "right" ? gsap.utils.clamp(h * 0.4, h * 0.6, my) : gsap.utils.clamp(r, w - r, mx);
           const place = (paw: Paw, d: number) =>
@@ -218,9 +238,7 @@ export function PawHover({ children }: { children: ReactNode }) {
           const fast = 1 - Math.exp(-dt * 13);
           const over = on && overText();
 
-          if (calm) {
-            // Без полювання.
-          } else if (!on) {
+          if (!on) {
             if (phase !== "rest") next("rest", 0);
           } else if (over && (phase === "strike" || phase === "grip" || phase === "miss")) {
             // Курсор заліз на текст: лапка за ним не тягнеться.
@@ -297,18 +315,18 @@ export function PawHover({ children }: { children: ReactNode }) {
             if (done) next("rest", (60 + Math.random() * 200) * slow);
           }
 
-          let busy = on && !calm;
+          let busy = on;
           for (const paw of Object.values(paws)) {
-            if (calm || phase === "rest" || paw !== cat) {
+            if (phase === "rest" || paw !== cat) {
               // Решта лапок ховається; нижня може визирати.
-              const out = paw.side === "bottom" && (hint || (calm && on));
+              const out = paw.side === "bottom" && hint;
               const q = place(paw, out ? s * 0.15 : s);
-              const k = calm ? 1 : 1 - Math.exp(-dt * 8);
+              const k = 1 - Math.exp(-dt * 8);
               paw.x! += (q[0] - paw.x!) * k;
               paw.y += (q[1] - paw.y) * k;
               if (Math.hypot(q[0] - paw.x!, q[1] - paw.y) > 0.2) busy = true;
             }
-            const want = paw === cat && !calm ? ({ strike: 1.18, miss: 1.12, grip: 0.8 } as Partial<Record<Phase, number>>)[phase] ?? 1 : 1;
+            const want = paw === cat ? ({ strike: 1.18, miss: 1.12, grip: 0.8 } as Partial<Record<Phase, number>>)[phase] ?? 1 : 1;
             paw.open += (want - paw.open) * fast;
             keepOff(paw);
             draw(paw, place(paw, s * 2.4), w, h, r);
@@ -426,7 +444,8 @@ export function PawHover({ children }: { children: ReactNode }) {
           resize.disconnect();
           sleep();
           later.kill();
-          layer.style.visibility = "";
+          gsap.killTweensOf(layer);
+          gsap.set(layer, { clearProps: "opacity,visibility" });
           area.removeEventListener("pointerenter", start);
           area.removeEventListener("pointerdown", start);
           area.removeEventListener("focusin", focus);
