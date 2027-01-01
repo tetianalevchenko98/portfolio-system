@@ -7,6 +7,7 @@
 - Next.js 16 (App Router, `cacheComponents`), React 19, TypeScript.
 - Tailwind CSS 4: токени в `@theme` у `src/app/globals.css`, `tailwind.config` немає.
 - Storybook 11 (`@storybook/nextjs-vite`, аддони docs і a11y).
+- Анімації: GSAP (`gsap`, `@gsap/react`), див. розділ «Анімації».
 - CMS Keystatic: на живому сайті GitHub-режим (репозиторій `tetianalevchenko98/portfolio-system`, збереження в `main`), локально — файли на диску; GitHub-режим локально: `NEXT_PUBLIC_KEYSTATIC_GITHUB=1 npm run dev`.
 - Команди: `npm run dev`, `npm run build`, `npm run lint`, `npm run storybook`.
 
@@ -87,6 +88,15 @@
 - Меню веде: ім'я → `/`, «Роботи» → `/work` (активний і на сторінках кейсів), «Про мене» → `/about`, «Контакти» → `/contact`; «Написати» → Telegram у новій вкладці.
 - `WorkCard` має `h3`, тому стоїть під `h2`; інших посилань і кнопок усередину не клади.
 - Для нової вкладки: `target="_blank"` і `rel="noopener noreferrer"`.
+
+## Анімації
+
+- Для анімацій використовуємо лише GSAP. `framer-motion` і `motion` не встановлюємо.
+- Плагіни реєструються в одному файлі — `src/lib/gsap.ts`. `gsap`, `ScrollTrigger` і `useGSAP` імпортуй з `@/lib/gsap`, не з пакетів; новий плагін додавай туди ж.
+- Код анімацій живе в клієнтських компонентах (`"use client"`) і пишеться через `useGSAP` зі `scope` (ref на контейнер), щоб анімації прибиралися самі.
+- Поважай `prefers-reduced-motion` (`gsap.matchMedia()`): з увімкненим зменшенням руху контент видно одразу, без анімації.
+- Анімуй `transform` і `opacity` (`x`, `y`, `scale`, `autoAlpha`), а не розміри й відступи.
+- Скіли GSAP лежать у `.agents/skills/` (посилання в `.claude/skills/`).
 
 ## Форма заявки
 
