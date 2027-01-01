@@ -1,56 +1,38 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, type CSSProperties } from "react";
 import { Button } from "@/components/Button";
 import { Draggable, gsap, useGSAP } from "@/lib/gsap";
-import { deskItems } from "./DeskItems";
+import { deskItems, DeskSurface } from "./DeskItems";
 
 /*
- * «Наведи порядок»: предмети лежать безладно, їх можна тягати мишкою чи пальцем, а кнопка складає їх у ряд.
- * Ряд задає сітка в CSS, безлад — це зсуви від місць у ній. Тягати можна лише в межах стільниці,
- * тому предмети не закривають текст і кнопку блоку. Зі зменшеним рухом стають на місця одразу, без польоту.
+ * «Наведи порядок»: предмети стоять на місцях, відвідувач тягає їх по всій видимій сторінці,
+ * а кнопка повертає кожен на місце. Місця задає CSS (.desk у globals.css), безлад — це зсуви x, y від них.
+ * Зі зменшеним рухом предмети не нахиляються й повертаються одразу.
  */
 
-// Для кожного предмета: біля якого місця в ряду він лежить, зсув убік (частка ширини), зсув угору-вниз (px), поворот.
-const mess = [
-  { slot: 1, dx: 0.3, y: -18, rotation: -18 },
-  { slot: 0, dx: -0.2, y: 20, rotation: 34 },
-  { slot: 3, dx: 0.4, y: 12, rotation: -52 },
-  { slot: 2, dx: -0.4, y: -20, rotation: 22 },
-  { slot: 5, dx: 0.1, y: 18, rotation: -34 },
-  { slot: 4, dx: -0.1, y: -12, rotation: 48 },
-];
+const maxTilt = 8; // нахил під час перетягування, градуси
 
 const isCalm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const percent = (value: number, total: number) => `${(value / total) * 100}%`;
+
+// Сцена: 1000×470 на широкому екрані, 400×470 на телефоні.
+function placement({ width, wide, narrow }: (typeof deskItems)[number]) {
+  return {
+    "--x": percent(wide[0], 1000),
+    "--y": percent(wide[1], 470),
+    "--w": percent(width, 1000),
+    ...(narrow && {
+      "--nx": percent(narrow[0], 400),
+      "--ny": percent(narrow[1], 470),
+      "--nw": percent(width, 400),
+    }),
+  } as CSSProperties;
+}
+
 export function TidyDesk() {
   const scope = useRef<HTMLDivElement>(null);
-  const [tidy, setTidy] = useState(false);
-  // Обробники GSAP читають поточний стан звідси; після повернення на сторінку він той самий.
-  const tidyRef = useRef(false);
-
-  function place(animate: boolean) {
-    const desk = scope.current?.querySelector<HTMLElement>("[data-desk]");
-    // Ширина 0: Next сховав сторінку, міряти нічого.
-    if (!desk?.clientWidth) return;
-    const items = gsap.utils.toArray<HTMLElement>("[data-desk-item]", desk);
-    const to = items.map((item, index) => {
-      if (tidyRef.current) return { x: 0, y: 0, rotation: 0 };
-      const { slot, dx, y, rotation } = mess[index];
-      const half = item.offsetWidth / 2;
-      // Повернутий предмет ширший за себе, тому від краю тримаємо запас.
-      const reach = half * 1.42;
-      const target = items[slot].offsetLeft + half + dx * item.offsetWidth;
-      return { x: gsap.utils.clamp(reach, desk.clientWidth - reach, target) - (item.offsetLeft + half), y, rotation };
-    });
-    items.forEach((item, index) => {
-      if (animate && !isCalm()) {
-        gsap.to(item, { ...to[index], duration: 0.7, delay: index * 0.05, ease: "back.inOut(1.2)", overwrite: true });
-      } else {
-        gsap.set(item, { ...to[index], overwrite: true });
-      }
-    });
-  }
 
   useGSAP(
     () => {
@@ -58,24 +40,36 @@ export function TidyDesk() {
       if (!desk) return;
       const items = gsap.utils.toArray<HTMLElement>("[data-desk-item]", desk);
 
+      // Інша ширина — інша сцена: старі зсуви вже не пасують, тому все стає на місця.
       let width = 0;
       const resize = new ResizeObserver(() => {
+        // Ширина 0: Next сховав сторінку.
         if (!desk.clientWidth || desk.clientWidth === width) return;
+        if (width) gsap.set(items, { x: 0, y: 0, rotation: 0, overwrite: true });
         width = desk.clientWidth;
-        place(false);
       });
       resize.observe(desk);
 
       const draggables = Draggable.create(items, {
         type: "x,y",
-        bounds: desk,
         cursor: "grab",
         activeCursor: "grabbing",
+        onPress() {
+          const item = this.target as HTMLElement;
+          gsap.killTweensOf(item);
+          // Межі — видима частина сторінки. Запас на те, що нахилений предмет ширший за себе.
+          const box = item.getBoundingClientRect();
+          const pad = (Math.max(box.width, box.height) * Math.sin((maxTilt * Math.PI) / 180)) / 2;
+          this.applyBounds({
+            minX: Math.min(this.x, this.x - box.left + pad),
+            maxX: Math.max(this.x, this.x + document.documentElement.clientWidth - box.right - pad),
+            minY: Math.min(this.y, this.y - box.top + pad),
+            maxY: Math.max(this.y, this.y + window.innerHeight - box.bottom - pad),
+          });
+        },
         onDragStart() {
-          gsap.killTweensOf(this.target);
-          // Щось посунули — знову безлад, наступне натискання кнопки прибирає.
-          tidyRef.current = false;
-          setTidy(false);
+          if (isCalm()) return;
+          gsap.to(this.target, { rotation: gsap.utils.random(-maxTilt, maxTilt), duration: 0.2, overwrite: "auto" });
         },
       });
 
@@ -89,26 +83,42 @@ export function TidyDesk() {
   );
 
   // Політ зупиняє прибирання useGSAP (killTweensOf), тому contextSafe тут не потрібен.
-  function toggle() {
-    tidyRef.current = !tidyRef.current;
-    setTidy(tidyRef.current);
-    place(true);
+  function tidy() {
+    const items = gsap.utils.toArray<HTMLElement>("[data-desk-item]", scope.current);
+    const home = { x: 0, y: 0, rotation: 0, overwrite: true };
+    if (isCalm()) {
+      gsap.set(items, home);
+      gsap.set(items, { clearProps: "zIndex" });
+      return;
+    }
+    // Без перельоту: з ним предмет біля краю міг би вискочити за екран.
+    gsap.to(items, {
+      ...home,
+      duration: 0.9,
+      ease: "power3.inOut",
+      stagger: 0.04,
+      onComplete: () => {
+        gsap.set(items, { clearProps: "zIndex" });
+      },
+    });
   }
 
   return (
     <div ref={scope} className="flex flex-col items-start gap-4">
-      <div
-        data-desk
-        aria-hidden="true"
-        className="relative grid w-full grid-cols-6 justify-items-center gap-2 rounded-card border border-dashed border-line py-8"
-      >
+      <div data-desk aria-hidden="true" className="desk relative w-full">
+        <DeskSurface />
         {deskItems.map((item) => (
-          <div key={item.key} data-desk-item className="w-full max-w-12 select-none">
-            {item}
+          <div
+            key={item.key}
+            data-desk-item
+            className={`desk-item select-none ${item.narrow ? "" : "hidden md:block"}`}
+            style={placement(item)}
+          >
+            {item.art}
           </div>
         ))}
       </div>
-      <Button variant="secondary" onClick={toggle} aria-pressed={tidy}>
+      <Button variant="secondary" onClick={tidy}>
         Навести порядок
       </Button>
     </div>

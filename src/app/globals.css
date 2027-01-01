@@ -82,6 +82,42 @@
   }
 }
 
+/* Робочий стіл «Наведи порядок» (src/components/motion/TidyDesk.tsx): місця предметів у частках сцени.
+   Порожні ділянки малюнків не ловлять дотиків, тому сторінка там прокручується пальцем. */
+.desk {
+  aspect-ratio: 400 / 470;
+}
+
+.desk-item {
+  position: absolute;
+  left: var(--nx);
+  top: var(--ny);
+  width: var(--nw);
+}
+
+/* Пальцем предмет беруть за намальоване, мишкою — за весь прямокутник. */
+@media (pointer: coarse) {
+  .desk-item {
+    pointer-events: none;
+  }
+
+  .desk-item svg * {
+    pointer-events: visiblePainted;
+  }
+}
+
+@media (width >= 48rem) {
+  .desk {
+    aspect-ratio: 1000 / 470;
+  }
+
+  .desk-item {
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+  }
+}
+
 /* Перехід між сторінками (src/components/motion/PageTransition.tsx). */
 ::view-transition {
   pointer-events: none;
