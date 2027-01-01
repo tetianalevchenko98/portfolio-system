@@ -7,17 +7,20 @@ import { PawBeans, PawSilhouette } from "./CatPaw";
 /*
  * Лапка полює за курсором з трьох боків кнопки: знизу, згори й справа, назустріч його руху.
  * Причаюється, стрибає, хапає курсор або промахується й шкрябає навздогін. Стан самої кнопки лишається на Tailwind.
+ * Діє лише у відступах між краєм і текстом та ззовні: текст не закриває ніколи. Коли курсор над текстом,
+ * чатує біля найближчого краю й шкрябає по ньому.
  * На тач-екранах з'являється при натисканні. Зі зменшеним рухом не полює, а лише визирає знизу.
  * Шар декоративний: не ловить кліків і ширший за кнопку лише на 16px, тому горизонтального скролу не дає.
  */
 
 const sides = ["bottom", "top", "right"] as const;
 type Side = (typeof sides)[number];
-type Phase = "rest" | "lurk" | "strike" | "grip" | "miss" | "back";
+type Phase = "rest" | "lurk" | "strike" | "grip" | "miss" | "scratch" | "back";
 
 const size = 26; // розмір лапки
 const slow = 1.5; // що більше, то повільніше полює
 const bleed = { x: 16, y: 32 }; // наскільки шар виходить за кнопку, px (-inset-x-4, -inset-y-8)
+const edge = 32; // права лапка не заходить далі цього відступу від краю, px (px-8 кнопки)
 const linger = 0.9; // скільки лапка ще полює після короткого дотику, с
 
 type Paw = {
@@ -93,9 +96,42 @@ export function PawHover({ children }: { children: ReactNode }) {
         let cat = paws.bottom;
         let from = [0, 0];
         let goal = [0, 0];
+        // Прямокутник тексту в пікселях кнопки: туди лапка не заходить.
+        let text = { left: 0, right: 0, top: 0, bottom: 0 };
+
+        const measure = () => {
+          const range = document.createRange();
+          range.selectNodeContents(button);
+          const box = button.getBoundingClientRect();
+          const words = range.getBoundingClientRect();
+          const kx = button.offsetWidth / box.width;
+          const ky = button.offsetHeight / box.height;
+          text = {
+            left: (words.left - box.left) * kx,
+            right: (words.right - box.left) * kx,
+            top: (words.top - box.top) * ky,
+            bottom: (words.bottom - box.top) * ky,
+          };
+        };
+        const overText = () => mx > text.left && mx < text.right && my > text.top && my < text.bottom;
+
+        // Не пускає лапку на текст: запас — найдальший пальчик з обводкою.
+        const keepOff = (paw: Paw) => {
+          const reach = (size / 106) * 68 * Math.max(paw.open, 1) + 2;
+          if (paw.side === "top") paw.y = Math.min(paw.y, text.top - reach);
+          else if (paw.side === "bottom") paw.y = Math.max(paw.y, text.bottom + reach);
+          else paw.x = Math.max(paw.x!, text.right + reach, button.offsetWidth - edge);
+        };
 
         // З якого боку нападати: назустріч руху курсора.
         const pick = (stay = false): Paw => {
+          // Курсор над текстом: найближчий край.
+          if (overText()) {
+            const w = button.offsetWidth;
+            const h = button.offsetHeight;
+            if (w - mx < Math.min(my, h - my)) return paws.right;
+            return my < h / 2 ? paws.top : paws.bottom;
+          }
           if (Math.hypot(vx, vy) < 50) {
             if (stay) return cat;
             // Курсор стоїть: щоразу з іншого боку.
@@ -180,11 +216,15 @@ export function PawHover({ children }: { children: ReactNode }) {
           const done = t === 1;
           const gap = Math.hypot(mx - cat.x!, my - cat.y);
           const fast = 1 - Math.exp(-dt * 26);
+          const over = on && overText();
 
           if (calm) {
             // Без полювання.
           } else if (!on) {
             if (phase !== "rest") next("rest", 0);
+          } else if (over && (phase === "strike" || phase === "grip" || phase === "miss")) {
+            // Курсор заліз на текст: лапка за ним не тягнеться.
+            next("scratch", 600);
           } else if (phase === "rest" && done) {
             jumpTo(pick());
             next("lurk", (230 + Math.random() * 160) * slow);
@@ -199,6 +239,8 @@ export function PawHover({ children }: { children: ReactNode }) {
               // Курсор повернув: перебігає на інший бік.
               jumpTo(turn);
               next("lurk", 200 * slow);
+            } else if (done && over) {
+              next("scratch", 600);
             } else if (done) {
               // Цілиться туди, де курсор зараз буде.
               const root = place(cat, s * 2.4);
@@ -232,6 +274,21 @@ export function PawHover({ children }: { children: ReactNode }) {
             cat.x = from[0] + ((mx - cat.x!) / d) * reach * e * 0.6;
             cat.y = from[1] + ((my - cat.y) / d) * reach * e * 0.6;
             if (done) next("back", 170 * slow);
+          } else if (phase === "scratch") {
+            // Шкрябає по краю: туди-сюди вздовж нього, кігтиками від тексту назовні.
+            const sweep = Math.sin(t * Math.PI * 6);
+            const q = place(cat, s * 0.1 + Math.abs(sweep) * s * 0.2);
+            const side = cat.side === "right" ? 1 : 0;
+            const aside = along(cat) + sweep * s * 0.45;
+            q[side] = aside;
+            cat.slide += (along(cat) - cat.slide) * fast;
+            cat.x! += (q[0] - cat.x!) * fast;
+            cat.y += (q[1] - cat.y) * fast;
+            const turn = pick(true);
+            if (over && turn !== cat) {
+              jumpTo(turn);
+              next("lurk", 200 * slow);
+            } else if (done || !over) next("back", 170 * slow);
           } else if (phase === "back") {
             const q = place(cat, s);
             const e = t * t * (3 - 2 * t);
@@ -253,6 +310,7 @@ export function PawHover({ children }: { children: ReactNode }) {
             }
             const want = paw === cat && !calm ? ({ strike: 1.18, miss: 1.12, grip: 0.8 } as Partial<Record<Phase, number>>)[phase] ?? 1 : 1;
             paw.open += (want - paw.open) * fast;
+            keepOff(paw);
             draw(paw, place(paw, s * 2.4), w, h, r);
           }
           layer.style.visibility = "visible";
@@ -299,6 +357,8 @@ export function PawHover({ children }: { children: ReactNode }) {
 
         const start = (event: PointerEvent) => {
           later.pause();
+          // Міряємо заново: шрифт міг довантажитися вже після першого виміру.
+          measure();
           // Мить, щоб зрозуміти напрямок.
           if (!on && phase === "rest") {
             since = performance.now();
@@ -356,6 +416,7 @@ export function PawHover({ children }: { children: ReactNode }) {
 
         // Спрацьовує одразу, а також коли змінилася ширина чи сторінку знову показали.
         const resize = new ResizeObserver(() => {
+          measure();
           if (!on) for (const paw of Object.values(paws)) paw.x = null;
           wake();
         });
