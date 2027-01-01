@@ -95,7 +95,9 @@ export function Motion({ children }: { children: ReactNode }) {
         });
 
         const reveal = (entries: IntersectionObserverEntry[], observer: IntersectionObserver) => {
-          const entered = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target as HTMLElement);
+          const entered = entries
+            .filter((entry) => entry.isIntersecting && !(entry.target as HTMLElement).hasAttribute("data-revealed"))
+            .map((entry) => entry.target as HTMLElement);
           const step = Math.min(0.12, 0.6 / entered.length);
           context.add(() => {
             entered.forEach((element, order) => {
@@ -108,11 +110,18 @@ export function Motion({ children }: { children: ReactNode }) {
         // Елемент зʼявляється, коли його верх піднімається вище 88% висоти екрана.
         const inView = new IntersectionObserver(reveal, { rootMargin: "0px 0px -12% 0px" });
         // Те, що стоїть у самому низу сторінки, так високо не підніметься: досить, щоб його стало видно.
-        const atBottom = new IntersectionObserver(reveal);
+        // Чи воно внизу, міряємо в цю мить, а не наперед: вміст сторінки може доїхати пізніше за футер.
+        const atBottom = new IntersectionObserver((entries, observer) => {
+          const last = entries.filter((entry) => {
+            const fromBottom = document.documentElement.scrollHeight - entry.boundingClientRect.top - window.scrollY;
+            return fromBottom < window.innerHeight * 0.15;
+          });
+          reveal(last, observer);
+        });
 
         root.querySelectorAll<HTMLElement>(scrollTargets).forEach((element) => {
-          const fromBottom = document.documentElement.scrollHeight - element.getBoundingClientRect().top - window.scrollY;
-          (fromBottom < window.innerHeight * 0.15 ? atBottom : inView).observe(element);
+          inView.observe(element);
+          atBottom.observe(element);
         });
         if (!calm) root.querySelectorAll<HTMLElement>("[data-parallax]").forEach(parallax);
 

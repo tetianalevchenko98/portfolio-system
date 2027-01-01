@@ -1,9 +1,11 @@
+import { FallingPage } from "@/components/motion/FallingPage";
 import { Words } from "@/components/motion/Words";
 import { TextLink } from "@/components/TextLink";
 
 export function NotFoundMessage() {
   return (
     <main className="flex flex-col gap-4">
+      <FallingPage />
       <h1 data-hero="title" className="font-heading text-heading lg:text-display">
         <Words text="Сторінку не знайдено" />
       </h1>
