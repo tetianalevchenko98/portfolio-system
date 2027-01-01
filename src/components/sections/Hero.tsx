@@ -1,5 +1,6 @@
 import Image from "next/image";
 import heroPhoto from "@/assets/hero-photo.png";
+import { PawHover } from "@/components/motion/PawHover";
 import { Words } from "@/components/motion/Words";
 import { Button } from "@/components/Button";
 
@@ -27,9 +28,11 @@ export function Hero() {
         </p>
         {/* До md кнопки на всю ширину одна під одною, далі в ряд за шириною тексту. */}
         <div data-hero="buttons" className="flex w-full flex-col gap-4 md:w-auto md:flex-row md:flex-wrap">
-          <Button size="lg" href="#contacts">
-            Запросити на співбесіду
-          </Button>
+          <PawHover>
+            <Button size="lg" href="#contacts">
+              Запросити на співбесіду
+            </Button>
+          </PawHover>
           <Button size="lg" variant="secondary" href="#cases">
             Переглянути кейси
           </Button>
