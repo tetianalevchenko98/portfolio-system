@@ -63,8 +63,8 @@
 }
 
 /* Анімації (src/components/motion/Motion.tsx): до появи елементи прозорі, щоб екран не блимав.
-   Без скриптів і зі зменшеним рухом усе видно одразу. */
-@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+   Зі зменшеним рухом вони так само проявляються, лише без зсувів. Без скриптів усе видно одразу. */
+@media screen and (scripting: enabled) {
   :is([data-hero], [data-reveal]):not([data-revealed]),
   [data-reveal-children] > :not([data-reveal], [data-own], [data-revealed]) {
     opacity: 0;

@@ -10,6 +10,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
  * - data-reveal-children: прямі діти зʼявляються при скролі (крім тих, що мають data-own чи data-reveal);
  * - data-parallax: фото трохи рухається за скролом.
  * До появи елементи ховає CSS у globals.css.
+ * Зі зменшеним рухом (prefers-reduced-motion) усе лише плавно проявляється: без зсувів, розкриття, малювання й паралакса.
  * Next не видаляє попередню сторінку, а ховає її і запускає ефекти знову, коли до неї повертаються. Тому:
  * - перший екран (data-hero) виходить по черзі при кожному відкритті;
  * - показаний при скролі елемент отримує data-revealed і лишається видимим, без повтору.
@@ -21,12 +22,15 @@ const scrollTargets = `[data-reveal]${hidden}, [data-reveal-children] > :not([da
 // Коли в черзі виходу першого екрана стартує кожна частина, секунди. Разом не довше 1,5 с.
 const introStart: Record<string, number> = { label: 0, title: 0.15, text: 0.5, buttons: 0.7, photo: 0.4 };
 
-function show(element: HTMLElement, delay: number, duration: number) {
+function show(element: HTMLElement, delay: number, duration: number, calm: boolean) {
   const kind = element.dataset.hero ?? element.dataset.reveal;
   const from: gsap.TweenVars = { opacity: 0 };
   const to: gsap.TweenVars = { opacity: 1, delay, duration, ease: "power3.out", clearProps: "opacity,transform" };
 
-  if (kind === "title" || kind === "words") {
+  if (calm) {
+    // Лише прозорість. Заголовок проявляється цілим, тому слова не чіпаємо.
+    gsap.fromTo(element, from, { ...to, clearProps: "opacity" });
+  } else if (kind === "title" || kind === "words") {
     // Слова вже розділені на сервері компонентом Words.
     const spread = duration * 0.4;
     gsap.fromTo(
@@ -79,12 +83,15 @@ export function Motion({ children }: { children: ReactNode }) {
       const root = scope.current;
       if (!root) return;
 
-      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", (context) => {
+      // Обидві умови: обробник працює завжди, а зміна системного налаштування перезапускає його.
+      const queries = { motion: "(prefers-reduced-motion: no-preference)", calm: "(prefers-reduced-motion: reduce)" };
+      gsap.matchMedia().add(queries, (context) => {
+        const calm = Boolean(context.conditions?.calm);
         document.documentElement.dataset.motion = "";
 
         root.querySelectorAll<HTMLElement>("[data-hero]").forEach((element) => {
           const kind = element.dataset.hero ?? "";
-          show(element, introStart[kind] ?? 0, kind === "photo" ? 1 : 0.7);
+          show(element, introStart[kind] ?? 0, kind === "photo" ? 1 : 0.7, calm);
         });
 
         const reveal = (entries: IntersectionObserverEntry[], observer: IntersectionObserver) => {
@@ -93,7 +100,7 @@ export function Motion({ children }: { children: ReactNode }) {
           context.add(() => {
             entered.forEach((element, order) => {
               observer.unobserve(element);
-              show(element, order * step, 0.7);
+              show(element, order * step, 0.7, calm);
             });
           });
         };
@@ -107,7 +114,7 @@ export function Motion({ children }: { children: ReactNode }) {
           const fromBottom = document.documentElement.scrollHeight - element.getBoundingClientRect().top - window.scrollY;
           (fromBottom < window.innerHeight * 0.15 ? atBottom : inView).observe(element);
         });
-        root.querySelectorAll<HTMLElement>("[data-parallax]").forEach(parallax);
+        if (!calm) root.querySelectorAll<HTMLElement>("[data-parallax]").forEach(parallax);
 
         return () => {
           inView.disconnect();

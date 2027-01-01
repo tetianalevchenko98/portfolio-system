@@ -67,7 +67,7 @@ export function WorkCard({
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="size-6 shrink-0 text-accent transition-transform duration-200 group-hover:translate-x-2 motion-reduce:transition-none"
+            className="size-6 shrink-0 text-accent transition-transform duration-200 motion-safe:group-hover:translate-x-2 motion-reduce:transition-none"
           >
             <path d="M4 12h16M14 6l6 6-6 6" />
           </svg>
