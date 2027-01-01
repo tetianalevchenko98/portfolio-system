@@ -17,6 +17,7 @@
 - Кейси: `src/content/work/<slug>/index.mdoc` (поля у frontmatter, нижче текст кейсу в Markdoc).
 - Картинки кейсів: `public/images/work/<slug>/` (обкладинка, OG і картинки з тексту). Теку з slug Keystatic додає сам, у шляхах конфігу `{slug}` не пиши.
 - «Порядок» не має повторюватися: про повтор попереджає `scripts/check-work-order.mts` на початку `npm run build`, збірка при цьому не зупиняється (сама адмінка повтору не помітить).
+- Превʼю чернеток: кнопка «Preview» в адмінці → `/api/preview?slug=…` вмикає Draft Mode. У ньому кейси для сайту (`getWork`, `getWorkCase`) читаються з GitHub (локальний режим — з диска) токеном з cookie Keystatic; `getPublishedWork` чернеток не віддає ніколи.
 - Маршрути: сайт — `src/app/(site)/`, адмінка — `src/app/(keystatic)/`, API — `src/app/api/keystatic/`. Кореневих layout два, тому 404 для невідомих адрес — `src/app/global-not-found.tsx`.
 
 ## Робота з Git

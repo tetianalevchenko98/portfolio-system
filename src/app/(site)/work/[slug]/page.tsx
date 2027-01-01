@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CaseContent } from "@/components/sections/CaseContent";
 import { WorkList } from "@/components/sections/WorkList";
 import { defaultOgImage } from "@/lib/seo";
-import { getPublishedWork, getWorkCase, workLabel } from "@/lib/work";
+import { getPublishedWork, getWork, getWorkCase, workLabel } from "@/lib/work";
 
 // Сторінка чекає на params до показу, а не стрімить вміст у «скелет»: опубліковані кейси й так готові зі збірки.
 export const instant = false;
@@ -28,7 +28,8 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
       title: item.title,
       description: item.description,
       // Власний openGraph повністю замінює той, що в layout, тому спільну картинку задаємо тут ще раз.
-      images: item.ogImage
+      // Картинку з превʼю (data:-адреса) в метадані не кладемо.
+      images: item.ogImage && !item.ogImage.src.startsWith("data:")
         ? [{ url: item.ogImage.src, width: item.ogImage.width, height: item.ogImage.height }]
         : [defaultOgImage],
     },
@@ -46,7 +47,7 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
     notFound();
   }
 
-  const others = (await getPublishedWork()).filter((other) => other.slug !== slug);
+  const others = (await getWork()).filter((other) => other.slug !== slug);
 
   return (
     <main className="flex flex-col gap-8 lg:gap-section">

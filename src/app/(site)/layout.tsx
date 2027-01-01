@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
+import { PreviewBanner } from "@/components/sections/PreviewBanner";
 import { defaultOgImage } from "@/lib/seo";
 import { manrope, playfair } from "../fonts";
 import "../globals.css";
@@ -19,6 +21,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="bg-canvas font-body text-body text-ink">
         <div className="px-4 pb-8 md:px-8">
           <div className="mx-auto flex max-w-page flex-col gap-8 lg:gap-section">
+            <Suspense>
+              <PreviewBanner />
+            </Suspense>
             <Header />
             {children}
             <Footer />

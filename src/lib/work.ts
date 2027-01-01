@@ -1,12 +1,20 @@
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import Markdoc, { type Config, type RenderableTreeNode } from "@markdoc/markdoc";
 import { createReader } from "@keystatic/core/reader";
+import { createGitHubReader } from "@keystatic/core/reader/github";
 import { cacheLife } from "next/cache";
+import { draftMode } from "next/headers";
 import type { StaticImageData } from "next/image";
+import { cache } from "react";
 import sharp from "sharp";
 import config from "../../keystatic.config";
+import { getPreviewAccess, previewRepo, readRepoFile } from "./preview";
 
-/** Кейси з Keystatic для сайту. Чернетки відсіюються тут і далі нікуди не потрапляють. */
+/**
+ * Кейси з Keystatic для сайту. Чернетки відсіюються тут і далі нікуди не потрапляють.
+ * Виняток — режим превʼю: тоді всі кейси, з чернетками, читаються наново з GitHub (локально — з диска).
+ */
 
 const reader = createReader(process.cwd(), config);
 
@@ -30,13 +38,39 @@ function cacheWork() {
   else cacheLife("max");
 }
 
-// Справжні розміри з файлу в public: їх потребує next/image, щоб нічого не обрізати.
-async function readImage(src: string | null): Promise<StaticImageData | null> {
+const imageTypes: Record<string, string> = {
+  ".avif": "image/avif",
+  ".gif": "image/gif",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
+  ".webp": "image/webp",
+};
+
+// Справжні розміри картинки: їх потребує next/image, щоб нічого не обрізати.
+// З токеном (превʼю) картинка береться з GitHub. Якщо в деплої такої ще немає, вона вставляється прямо
+// в сторінку як data:-адреса — її next/image віддає без обробки.
+async function readImage(src: string | null, token: string | null = null): Promise<StaticImageData | null> {
   if (!src || !src.startsWith("/images/")) return null;
   try {
-    const file = path.join(process.cwd(), "public", decodeURI(src));
-    const { autoOrient } = await sharp(file).metadata();
-    return { src, width: autoOrient.width, height: autoOrient.height };
+    const name = decodeURI(src);
+    const file = path.join(process.cwd(), "public", name);
+    let address = src;
+    let data: Buffer | string = file;
+
+    if (token) {
+      const fresh = await readRepoFile(`public${name}`, token);
+      if (!fresh) throw new Error("Немає в репозиторії");
+      const deployed = await readFile(file).catch(() => null);
+      if (!deployed?.equals(fresh)) {
+        address = `data:${imageTypes[path.extname(name).toLowerCase()]};base64,${fresh.toString("base64")}`;
+      }
+      data = fresh;
+    }
+
+    const { autoOrient } = await sharp(data).metadata();
+    return { src: address, width: autoOrient.width, height: autoOrient.height };
   } catch {
     console.warn(`Не вдалося прочитати картинку кейсу: ${src}`);
     return null;
@@ -74,47 +108,31 @@ const markdocNodes = {
   td: { ...nodes.td, render: "Td" },
 } satisfies Config["nodes"];
 
-/** Опубліковані кейси за полем «Order». */
-export async function getPublishedWork(): Promise<WorkSummary[]> {
-  "use cache";
-  cacheWork();
+type Entry = Awaited<ReturnType<typeof reader.collections.work.all>>[number]["entry"];
 
-  const all = await reader.collections.work.all();
-  const published = all
-    .filter(({ entry }) => !entry.draft)
-    .sort((a, b) => a.entry.order - b.entry.order || a.slug.localeCompare(b.slug));
-
-  return Promise.all(
-    published.map(async ({ slug, entry }) => ({
-      slug,
-      title: entry.title,
-      role: entry.role,
-      year: entry.year,
-      tags: entry.tags.filter(Boolean),
-      description: entry.description,
-      cover: await readImage(entry.cover),
-      coverAlt: entry.coverAlt,
-      ogImage: await readImage(entry.ogImage),
-    })),
-  );
+async function toSummary(slug: string, entry: Entry, token: string | null = null): Promise<WorkSummary> {
+  return {
+    slug,
+    title: entry.title,
+    role: entry.role,
+    year: entry.year,
+    tags: entry.tags.filter(Boolean),
+    description: entry.description,
+    cover: await readImage(entry.cover, token),
+    coverAlt: entry.coverAlt,
+    ogImage: await readImage(entry.ogImage, token),
+  };
 }
 
-/** Один опублікований кейс із текстом. `null`, якщо такого немає або це чернетка. */
-export async function getWorkCase(slug: string): Promise<WorkCase | null> {
-  "use cache";
-  cacheWork();
-
-  const summary = (await getPublishedWork()).find((item) => item.slug === slug);
-  if (!summary) return null;
-
-  const entry = await reader.collections.work.readOrThrow(slug);
-  const { node } = await entry.content();
+async function toContent(entry: Entry, token: string | null = null): Promise<RenderableTreeNode> {
+  const { node } = typeof entry.content === "function" ? await entry.content() : entry.content;
 
   // Розміри картинок з тексту дописуємо в атрибути вузлів до перетворення.
   const images = [...node.walk()].filter((child) => child.type === "image");
   await Promise.all(
     images.map(async (image) => {
-      const size = await readImage(image.attributes.src);
+      const size = await readImage(image.attributes.src, token);
+      image.attributes.src = size?.src ?? image.attributes.src;
       image.attributes.width = size?.width;
       image.attributes.height = size?.height;
     }),
@@ -123,7 +141,66 @@ export async function getWorkCase(slug: string): Promise<WorkCase | null> {
   const tree = Markdoc.transform(node, { nodes: markdocNodes });
 
   // Кеш приймає лише прості обʼєкти, а не екземпляри класу Tag.
-  return { ...summary, content: JSON.parse(JSON.stringify(tree)) };
+  return JSON.parse(JSON.stringify(tree));
+}
+
+const byOrder = (a: { slug: string; entry: Entry }, b: { slug: string; entry: Entry }) =>
+  a.entry.order - b.entry.order || a.slug.localeCompare(b.slug);
+
+/** Опубліковані кейси за полем «Order». Без чернеток навіть у превʼю: для `generateStaticParams`. */
+export async function getPublishedWork(): Promise<WorkSummary[]> {
+  "use cache";
+  cacheWork();
+
+  const all = await reader.collections.work.all();
+  const published = all.filter(({ entry }) => !entry.draft).sort(byOrder);
+
+  return Promise.all(published.map(({ slug, entry }) => toSummary(slug, entry)));
+}
+
+async function getPublishedCase(slug: string): Promise<WorkCase | null> {
+  "use cache";
+  cacheWork();
+
+  const summary = (await getPublishedWork()).find((item) => item.slug === slug);
+  if (!summary) return null;
+
+  const entry = await reader.collections.work.readOrThrow(slug);
+  return { ...summary, content: await toContent(entry) };
+}
+
+// Джерело для превʼю, одне на запит. `null` — звичайний режим (або вхід застарів): тоді лише опубліковане.
+const getPreviewSource = cache(async () => {
+  if (!(await draftMode()).isEnabled) return null;
+
+  const access = await getPreviewAccess();
+  if (!access) return null;
+
+  const { token } = access;
+  const source = previewRepo && token ? createGitHubReader(config, { repo: previewRepo, token }) : reader;
+  const all = await source.collections.work.all();
+
+  return { token, all: all.sort(byOrder) };
+});
+
+/** Кейси для списків: опубліковані, а в режимі превʼю всі. */
+export async function getWork(): Promise<WorkSummary[]> {
+  const preview = await getPreviewSource();
+  if (!preview) return getPublishedWork();
+
+  return Promise.all(preview.all.map(({ slug, entry }) => toSummary(slug, entry, preview.token)));
+}
+
+/** Один кейс із текстом. `null`, якщо такого немає або це чернетка поза режимом превʼю. */
+export async function getWorkCase(slug: string): Promise<WorkCase | null> {
+  const preview = await getPreviewSource();
+  if (!preview) return getPublishedCase(slug);
+
+  const found = preview.all.find((item) => item.slug === slug);
+  if (!found) return null;
+
+  const summary = await toSummary(slug, found.entry, preview.token);
+  return { ...summary, content: await toContent(found.entry, preview.token) };
 }
 
 /** Мітка «роль · рік» для картки й сторінки кейсу. */

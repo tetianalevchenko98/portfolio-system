@@ -23,6 +23,8 @@ export default config({
       entryLayout: "content",
       format: { contentField: "content" },
       columns: ["order", "draft"],
+      // Кнопка «Preview» в адмінці: кейс на сайті, навіть якщо це чернетка.
+      previewUrl: "/api/preview?slug={slug}",
       schema: {
         title: fields.text({
           label: "Title",

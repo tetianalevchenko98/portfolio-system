@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { WorkList } from "@/components/sections/WorkList";
-import { getPublishedWork } from "@/lib/work";
+import { getWork } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: "Роботи",
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default async function WorkPage() {
-  const work = await getPublishedWork();
+  const work = await getWork();
 
   return (
     <main className="flex flex-col gap-6">

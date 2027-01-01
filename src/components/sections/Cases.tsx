@@ -1,9 +1,9 @@
 import { WorkList } from "@/components/sections/WorkList";
 import { TextLink } from "@/components/TextLink";
-import { getPublishedWork } from "@/lib/work";
+import { getWork } from "@/lib/work";
 
 export async function Cases() {
-  const work = await getPublishedWork();
+  const work = await getWork();
 
   return (
     <section id="cases" className="flex flex-col gap-6">

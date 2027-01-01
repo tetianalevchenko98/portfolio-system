@@ -1,5 +1,7 @@
 "use server";
 
+import { draftMode } from "next/headers";
+import { redirect } from "next/navigation";
 import { Resend } from "resend";
 
 export type ContactField = "name" | "email" | "message";
@@ -68,4 +70,10 @@ export async function sendApplication(_previous: ContactState, formData: FormDat
   if (Object.keys(errors).length > 0) return { status: "invalid", errors };
 
   return { status: (await sendLetter(name, email, message)) ? "success" : "failed" };
+}
+
+/** Вимикає режим превʼю чернеток (кнопка в PreviewBanner). */
+export async function exitPreview() {
+  (await draftMode()).disable();
+  redirect("/work");
 }
