@@ -1,21 +1,5 @@
-/** Форма лапки в системі координат 40×44: рука зверху, подушечки до глядача, пальці донизу. */
-export function CatPawShape() {
-  return (
-    <>
-      <path d="M12 7C12 0 28 0 28 7C28 13 30 15 34 19C39 24 40 31 37 33C35 35 32 34 31 33C32 39 28 42 24.5 40C23 43 17 43 15.5 40C12 42 8 39 9 33C8 34 5 35 3 33C0 31 1 24 6 19C10 15 12 13 12 7Z" />
-      <g className="fill-accent stroke-none">
-        <path d="M20 21C24 21 28 25 27 28.5C26 31 23 29.5 20 29.5C17 29.5 14 31 13 28.5C12 25 16 21 20 21Z" />
-        <circle cx="7" cy="28" r="2.8" />
-        <circle cx="15" cy="35.5" r="3" />
-        <circle cx="25" cy="35.5" r="3" />
-        <circle cx="33" cy="28" r="2.8" />
-      </g>
-    </>
-  );
-}
-
 /*
- * Нова лапка в стилі ілюстрації столу. Центр долоні в нулі, пальці вгору.
+ * Котяча лапка в стилі ілюстрації столу: на кнопці (PawHover) і на сторінці 404 (PawArt). Центр долоні в нулі, пальці вгору.
  * Об'єм дають три шари: контур, тінь (line) і трохи менший світлий шар, зсунутий угору.
  */
 export const pawToes = [
@@ -50,5 +34,36 @@ export function PawBeans() {
         ))}
       </g>
     </>
+  );
+}
+
+/**
+ * Нерухома лапка з рукою для SVG-ілюстрацій: ті самі шари, що й на кнопці.
+ * arm — шлях руки, (x, y) — центр долоні, angle — куди дивляться пальці (0 — угору), scale — розмір.
+ */
+export function PawArt({ arm, x, y, angle, scale }: { arm: string; x: number; y: number; angle: number; scale: number }) {
+  const place = (dx: number, dy: number, size: number) =>
+    `translate(${x + dx * scale} ${y + dy * scale}) rotate(${angle}) scale(${scale * size})`;
+  return (
+    <g className="fill-none" strokeLinecap="round">
+      <path d={arm} className="stroke-ink" strokeWidth={68 * scale} />
+      <g transform={place(0, 0, 1)} className="fill-ink stroke-ink" strokeWidth="12">
+        <PawSilhouette />
+      </g>
+      <path d={arm} className="stroke-line" strokeWidth={56 * scale} />
+      <g transform={place(0, 0, 1)} className="fill-line stroke-none">
+        <PawSilhouette />
+      </g>
+      <path d={arm} className="stroke-surface" strokeWidth={44 * scale} transform={`translate(${-3 * scale} ${-6 * scale})`} />
+      <g transform={place(-3, -6, 0.88)} className="fill-surface stroke-none">
+        <PawSilhouette />
+      </g>
+      <g transform={place(1, 3, 1)} className="fill-ink stroke-none">
+        <PawBeans />
+      </g>
+      <g transform={place(-2, -3, 0.94)} className="fill-accent stroke-none">
+        <PawBeans />
+      </g>
+    </g>
   );
 }

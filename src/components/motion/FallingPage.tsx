@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { CatPawShape } from "./CatPaw";
+import { PawArt } from "./CatPaw";
 
 /*
  * Ілюстрація сторінки 404: котяча лапка скидає сторінку зі столу, аркуш падає й перекидається.
@@ -51,26 +51,25 @@ export function FallingPage() {
     <div ref={scope} aria-hidden="true" className="w-full max-w-sm">
       <svg viewBox="0 0 320 220" className="block w-full fill-surface stroke-ink" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         {/* Підлога і стіл. */}
-        <path d="M8 212H312" className="stroke-line" />
-        <path d="M24 94V212M150 94V212" className="fill-none" />
-        <rect x="-6" y="84" width="182" height="10" rx="5" />
-        <g data-paw-art>
-          <path d="M-40 45H116V67H-40" />
-          {/* Та сама лапка, що й на головній, повернута пальцями праворуч. */}
-          <g transform="translate(104 84) rotate(-90) scale(1.4)" strokeWidth="1.4">
-            <CatPawShape />
+        <path d="M16 212H304" className="stroke-line" />
+        {/* Зсув, щоб стіл з аркушем стояли посередині. */}
+        <g transform="translate(22 0)">
+          <path d="M24 94V212M150 94V212" className="fill-none" />
+          <rect x="-6" y="84" width="182" height="10" rx="5" />
+          <g data-paw-art>
+            <PawArt arm="M-80 40Q40 68 140 57" x={140} y={57} angle={90} scale={0.45} />
           </g>
-        </g>
-        <path data-swoosh d="M196 92C212 102 222 116 226 132M214 82C236 94 250 112 254 134" className="fill-none stroke-ink-muted" />
-        <g transform="translate(244 172)">
-          <g data-sheet>
-            <g transform="rotate(12)">
-              <path d="M-26 -32H14L26 -20V32H-26Z" />
-              <path d="M14 -32V-20H26" />
-              <text y="2" textAnchor="middle" fontSize="20" className="fill-accent stroke-none font-heading">
-                404
-              </text>
-              <path d="M-16 13H16M-16 21H8" />
+          <path data-swoosh d="M196 92C212 102 222 116 226 132M214 82C236 94 250 112 254 134" className="fill-none stroke-ink-muted" />
+          <g transform="translate(244 172)">
+            <g data-sheet>
+              <g transform="rotate(12)">
+                <path d="M-26 -32H14L26 -20V32H-26Z" />
+                <path d="M14 -32V-20H26" />
+                <text y="2" textAnchor="middle" fontSize="20" className="fill-accent stroke-none font-heading">
+                  404
+                </text>
+                <path d="M-16 13H16M-16 21H8" />
+              </g>
             </g>
           </g>
         </g>
